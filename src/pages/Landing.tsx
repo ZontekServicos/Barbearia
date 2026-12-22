@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
 import { cardSurfaceFlat, glassSurface } from '@/components/ui/card'
 import { Logo } from '@/components/Logo'
 import { Splatter } from '@/components/Splatter'
+import { Drip } from '@/components/Drip'
 import { POLICIES, POLICY_ORDER } from '@/constants/policies'
 import { useEffect, useState } from 'react'
 import {
@@ -93,7 +94,7 @@ export default function Landing() {
       {/* Hero */}
       <section className="relative overflow-hidden pt-28 sm:pt-36 pb-14 sm:pb-24 px-6">
         <Splatter variant="a" className="absolute -top-8 -left-12 w-60 h-60 sm:w-80 sm:h-80 rotate-[18deg] text-[var(--blood)]/55" />
-        <Splatter variant="b" className="absolute -bottom-12 -right-14 w-52 h-52 sm:w-72 sm:h-72 -rotate-[24deg] text-[var(--blood)]/45" />
+        <Splatter variant="b" className="absolute -bottom-12 -right-14 w-52 h-52 sm:w-72 sm:h-72 -rotate-[24deg] text-[var(--primary)]/30" />
 
         {/*
           SEM z-index aqui, de propósito.
@@ -142,7 +143,7 @@ export default function Landing() {
 
       {/* Divider */}
       <div className="max-w-5xl mx-auto px-6">
-        <div className="h-px bg-gradient-to-r from-transparent via-[var(--primary)]/40 to-transparent" />
+        <Drip className="text-[var(--primary)]/45" />
       </div>
 
       {/* Services */}
@@ -216,12 +217,12 @@ export default function Landing() {
 
       {/* Divider */}
       <div className="max-w-5xl mx-auto px-6">
-        <div className="h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent" />
+        <Drip className="text-[var(--primary)]/25" />
       </div>
 
       {/* How it works */}
       <section id="como-funciona" className="relative overflow-hidden py-12 sm:py-16 px-6">
-        <Splatter variant="b" className="absolute -bottom-14 -left-16 w-56 h-56 -rotate-[12deg] text-[var(--blood)]/40" />
+        <Splatter variant="b" className="absolute -bottom-14 -left-16 w-56 h-56 -rotate-[12deg] text-[var(--foreground)]/[0.07]" />
         <div className="relative z-10 max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-display text-[var(--primary)] text-xl tracking-[0.28em] uppercase">Como funciona</h2>
@@ -250,7 +251,7 @@ export default function Landing() {
 
       {/* Divider */}
       <div className="max-w-5xl mx-auto px-6">
-        <div className="h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent" />
+        <Drip className="text-[var(--primary)]/25" />
       </div>
 
       {/* Hours & Info */}
@@ -346,7 +347,7 @@ export default function Landing() {
 
       {/* Divider */}
       <div className="max-w-5xl mx-auto px-6">
-        <div className="h-px bg-gradient-to-r from-transparent via-[var(--border)] to-transparent" />
+        <Drip className="text-[var(--primary)]/25" />
       </div>
 
       {/* CTA final */}
