@@ -3,6 +3,14 @@ import { Slot } from '@radix-ui/react-slot'
 import { cn } from '@/lib/utils'
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /**
+   * `destructive` continua com esse nome mesmo depois de os tokens de cor
+   * virarem `--error`, e não é descuido: a variante nomeia a AÇÃO (cancelar,
+   * bloquear, recusar — coisas que o usuário não desfaz), enquanto `--error`
+   * nomeia um ESTADO (algo deu errado). São conceitos distintos que por acaso
+   * usam o mesmo vermelho; fundir os nomes faria "erro" aparecer em botões
+   * onde nada falhou.
+   */
   variant?: 'default' | 'outline' | 'ghost' | 'secondary' | 'destructive'
   size?: 'default' | 'sm' | 'lg' | 'icon'
   asChild?: boolean
@@ -21,7 +29,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             'bg-[var(--secondary)] text-[var(--secondary-foreground)] shadow-sm hover:bg-[var(--secondary)]/80': variant === 'secondary',
             'border border-[var(--primary)]/35 bg-[var(--primary)]/5 text-[var(--foreground)] shadow-sm hover:bg-[var(--primary)]/10 hover:border-[var(--primary)]/60': variant === 'outline',
             'hover:bg-[var(--secondary)] hover:text-[var(--secondary-foreground)]': variant === 'ghost',
-            'bg-[var(--destructive)] text-[var(--destructive-foreground)] shadow-sm hover:bg-[var(--destructive)]/90': variant === 'destructive',
+            'bg-[var(--error)] text-[var(--error-foreground)] shadow-sm hover:bg-[var(--error)]/90': variant === 'destructive',
             'min-h-11 px-4 py-2': size === 'default',
             'min-h-11 rounded-md px-3 py-2 text-xs': size === 'sm',
             'min-h-11 rounded-md px-8 py-2': size === 'lg',

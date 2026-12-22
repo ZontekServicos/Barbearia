@@ -76,9 +76,9 @@ export default function Appointments() {
           Carregando seus agendamentos…
         </p>
       ) : error ? (
-        <div role="alert" className="border border-danger/40 bg-danger/10 rounded-2xl p-5 text-center">
-          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-3" />
-          <p className="text-sm text-danger/90 mb-4">{error}</p>
+        <div role="alert" className="border border-error/40 bg-error/10 rounded-2xl p-5 text-center">
+          <AlertCircle className="h-8 w-8 text-error mx-auto mb-3" />
+          <p className="text-sm text-error/90 mb-4">{error}</p>
           <Button variant="outline" size="sm" onClick={() => void load()}>
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Tentar novamente
@@ -121,7 +121,7 @@ export default function Appointments() {
                       </span>
                       <button
                         onClick={() => { setCancelId(appointment.id); setCancelError(null) }}
-                        className="min-h-11 px-2 flex items-center gap-1 text-xs text-[var(--muted-foreground)] hover:text-danger transition-colors"
+                        className="min-h-11 px-2 flex items-center gap-1 text-xs text-[var(--muted-foreground)] hover:text-error transition-colors"
                       >
                         <X className="h-3.5 w-3.5" />
                         Cancelar
@@ -175,7 +175,7 @@ export default function Appointments() {
           </p>
 
           {cancelError && (
-            <p role="alert" className="mb-4 rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">
+            <p role="alert" className="mb-4 rounded-lg border border-error/40 bg-error/10 px-3 py-2 text-sm text-error">
               {cancelError}
             </p>
           )}

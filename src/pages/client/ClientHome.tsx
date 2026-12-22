@@ -79,9 +79,9 @@ export default function ClientHome() {
       </Link>
 
       {error && (
-        <div role="alert" className="border border-danger/40 bg-danger/10 rounded-2xl p-5 text-center mb-6">
-          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-3" />
-          <p className="text-sm text-danger/90 mb-4">{error}</p>
+        <div role="alert" className="border border-error/40 bg-error/10 rounded-2xl p-5 text-center mb-6">
+          <AlertCircle className="h-8 w-8 text-error mx-auto mb-3" />
+          <p className="text-sm text-error/90 mb-4">{error}</p>
           <Button variant="outline" size="sm" onClick={() => void load()}>
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Tentar novamente

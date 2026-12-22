@@ -55,7 +55,7 @@ export default function Dashboard() {
     { label: 'Agendamentos hoje', value: appointments.length, icon: Calendar, color: 'text-[var(--primary)]', bg: 'bg-[var(--primary)]/10' },
     { label: 'Faturamento estimado', value: `R$ ${formatCents(revenueCents)}`, icon: TrendingUp, color: 'text-success', bg: 'bg-success/10' },
     { label: 'Cancelamentos', value: cancelled.length, icon: XCircle, color: 'text-warning', bg: 'bg-warning/10' },
-    { label: 'Faltas', value: missed.length, icon: AlertCircle, color: 'text-danger', bg: 'bg-danger/10' },
+    { label: 'Faltas', value: missed.length, icon: AlertCircle, color: 'text-error', bg: 'bg-error/10' },
   ]
 
   const todayLabel = new Date().toLocaleDateString('pt-BR', {
@@ -73,9 +73,9 @@ export default function Dashboard() {
       </div>
 
       {error && (
-        <div role="alert" className="border border-danger/40 bg-danger/10 rounded-2xl p-5 text-center">
-          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-3" />
-          <p className="text-sm text-danger/90 mb-4">{error}</p>
+        <div role="alert" className="border border-error/40 bg-error/10 rounded-2xl p-5 text-center">
+          <AlertCircle className="h-8 w-8 text-error mx-auto mb-3" />
+          <p className="text-sm text-error/90 mb-4">{error}</p>
           <Button variant="outline" size="sm" onClick={() => void load()}>
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Tentar novamente

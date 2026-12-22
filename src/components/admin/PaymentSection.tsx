@@ -222,7 +222,7 @@ export default function PaymentSection({
       {error && (
         <p
           role="alert"
-          className="rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger mb-3"
+          className="rounded-lg border border-error/40 bg-error/10 px-3 py-2 text-sm text-error mb-3"
         >
           {error}
         </p>

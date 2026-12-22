@@ -147,8 +147,8 @@ export default function ScheduleOpenings() {
       </p>
 
       {state.kind === 'error' ? (
-        <div role="alert" className="rounded-2xl border border-danger/40 bg-danger/10 p-5 text-center">
-          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-2" />
+        <div role="alert" className="rounded-2xl border border-error/40 bg-error/10 p-5 text-center">
+          <AlertCircle className="h-8 w-8 text-error mx-auto mb-2" />
           <p className="text-sm mb-3">{state.message}</p>
           <Button variant="outline" size="sm" onClick={reload}>Tentar novamente</Button>
         </div>
@@ -269,7 +269,7 @@ export default function ScheduleOpenings() {
                       className={cn(
                         'text-xs tabular-nums',
                         override.ranges.length === 0
-                          ? 'text-danger'
+                          ? 'text-error'
                           : 'text-[var(--primary)]',
                       )}
                     >
@@ -426,7 +426,7 @@ function DayEditor({
         </Button>
       </div>
 
-      {error && <p role="alert" className="text-xs text-danger mt-2">{error}</p>}
+      {error && <p role="alert" className="text-xs text-error mt-2">{error}</p>}
 
       <Button
         type="button"
@@ -521,7 +521,7 @@ function CopyDialog({
         </div>
       </fieldset>
 
-      {error && <p role="alert" className="text-xs text-danger mb-2">{error}</p>}
+      {error && <p role="alert" className="text-xs text-error mb-2">{error}</p>}
 
       <div className="flex gap-2">
         <Button variant="outline" className="flex-1" onClick={onClose} disabled={busy}>
@@ -663,7 +663,7 @@ function DateOverrideDialog({
       </label>
       <Input id="override-note" value={note} maxLength={160} placeholder="Feriado" onChange={event => setNote(event.target.value)} />
 
-      {error && <p role="alert" className="text-xs text-danger mt-2">{error}</p>}
+      {error && <p role="alert" className="text-xs text-error mt-2">{error}</p>}
 
       <div className="flex gap-2 mt-4">
         <Button variant="outline" className="flex-1" onClick={onClose} disabled={busy}>Cancelar</Button>

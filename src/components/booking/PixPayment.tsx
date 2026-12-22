@@ -135,7 +135,7 @@ function ReportButton({ onReport }: { onReport: () => Promise<void> }) {
         <span>{state === 'sending' ? 'Informando...' : 'Já fiz o Pix — confirmar pelo WhatsApp'}</span>
       </Button>
       {error && (
-        <p role="alert" className="text-xs text-[var(--destructive)]">
+        <p role="alert" className="text-xs text-[var(--error)]">
           {error} Tente novamente.
         </p>
       )}

@@ -96,7 +96,7 @@ export default function Register() {
       {error && (
         <p
           role="alert"
-          className="mb-4 rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger"
+          className="mb-4 rounded-lg border border-error/40 bg-error/10 px-3 py-2 text-sm text-error"
         >
           {error}
         </p>

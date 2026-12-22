@@ -211,9 +211,9 @@ export default function BookingStatus() {
       {error && (
         <p
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-[var(--destructive)]/40 bg-[var(--destructive)]/10 p-3 text-sm"
+          className="flex items-start gap-2 rounded-xl border border-[var(--error)]/40 bg-[var(--error)]/10 p-3 text-sm"
         >
-          <AlertCircle className="h-4 w-4 mt-0.5 shrink-0 text-[var(--destructive)]" />
+          <AlertCircle className="h-4 w-4 mt-0.5 shrink-0 text-[var(--error)]" />
           <span>{error}</span>
         </p>
       )}
@@ -352,7 +352,7 @@ function StatusHeader({ view }: { view: BookingRequestView }) {
         : 'Está tudo certo. Te esperamos no horário.',
     },
     REJECTED: {
-      icon: <XCircle className="h-9 w-9 text-[var(--destructive)]" />,
+      icon: <XCircle className="h-9 w-9 text-[var(--error)]" />,
       title: 'Solicitação recusada',
       message: 'A barbearia não conseguiu atender neste horário. Você pode escolher outro.',
     },
@@ -503,7 +503,7 @@ function PaymentPanel({
       ? 'border-[var(--primary)]/40 bg-[var(--primary)]/10'
       : payment.status === 'PENDING'
         ? 'border-[var(--primary)]/25 bg-[var(--surface-bronze)]'
-        : 'border-[var(--destructive)]/40 bg-[var(--destructive)]/10'
+        : 'border-[var(--error)]/40 bg-[var(--error)]/10'
 
   return (
     <section className={cn('rounded-2xl border p-4 space-y-4', tone)}>

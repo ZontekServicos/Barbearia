@@ -50,7 +50,7 @@ function statusColor(status: AppointmentStatus) {
      * disputaria leitura com o dourado da marca.
      */
     case 'CANCELLED':
-    case 'NO_SHOW': return 'border-l-danger'
+    case 'NO_SHOW': return 'border-l-error'
     default: return 'border-l-[var(--border)]'
   }
 }
@@ -221,9 +221,9 @@ export default function Agenda() {
         {state.kind === 'loading' ? (
           <p role="status" className="text-sm text-[var(--muted-foreground)] py-6">Carregando agenda…</p>
         ) : state.kind === 'error' ? (
-          <div role="alert" className="border border-danger/40 bg-danger/10 rounded-2xl p-5 text-center">
-            <AlertCircle className="h-8 w-8 text-danger mx-auto mb-3" />
-            <p className="text-sm text-danger/90 mb-4">{state.message}</p>
+          <div role="alert" className="border border-error/40 bg-error/10 rounded-2xl p-5 text-center">
+            <AlertCircle className="h-8 w-8 text-error mx-auto mb-3" />
+            <p className="text-sm text-error/90 mb-4">{state.message}</p>
             <Button variant="outline" size="sm" onClick={refresh}>
               <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
               Tentar novamente

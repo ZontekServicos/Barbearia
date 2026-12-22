@@ -121,9 +121,9 @@ function ClientProfileContent() {
   if (error || !client || !summary) {
     return (
       <div className="max-w-2xl">
-        <div role="alert" className="border border-danger/40 bg-danger/10 rounded-2xl p-6 text-center">
-          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-3" />
-          <p className="text-sm text-danger/90 mb-4">{error ?? 'Cliente não encontrado.'}</p>
+        <div role="alert" className="border border-error/40 bg-error/10 rounded-2xl p-6 text-center">
+          <AlertCircle className="h-8 w-8 text-error mx-auto mb-3" />
+          <p className="text-sm text-error/90 mb-4">{error ?? 'Cliente não encontrado.'}</p>
           <div className="flex flex-col sm:flex-row gap-2 justify-center">
             <Button variant="outline" size="sm" onClick={() => void load()}>
               <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
@@ -143,7 +143,7 @@ function ClientProfileContent() {
     { label: 'Total', value: summary.totalAppointments, icon: Scissors, color: 'text-[var(--primary)]' },
     { label: 'Concluídos', value: summary.completed, icon: Star, color: 'text-success' },
     { label: 'Cancelamentos', value: summary.cancelled, icon: XCircle, color: 'text-warning' },
-    { label: 'Faltas', value: summary.noShow, icon: AlertTriangle, color: 'text-danger' },
+    { label: 'Faltas', value: summary.noShow, icon: AlertTriangle, color: 'text-error' },
   ]
 
   return (
@@ -187,7 +187,7 @@ function ClientProfileContent() {
         <div className="border border-warning/30 bg-warning/10 rounded-xl p-4 mb-6 space-y-1.5">
           <p className="text-xs font-semibold text-warning uppercase tracking-widest mb-2">Alertas</p>
           {blocked && (
-            <div className="flex items-center gap-2 text-sm text-danger">
+            <div className="flex items-center gap-2 text-sm text-error">
               <Ban className="h-3.5 w-3.5" />
               Cliente bloqueado — não pode fazer novos agendamentos
             </div>
@@ -221,7 +221,7 @@ function ClientProfileContent() {
       </div>
 
       {actionError && (
-        <p role="alert" className="mb-4 rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">
+        <p role="alert" className="mb-4 rounded-lg border border-error/40 bg-error/10 px-3 py-2 text-sm text-error">
           {actionError}
         </p>
       )}

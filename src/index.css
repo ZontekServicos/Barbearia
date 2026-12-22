@@ -5,7 +5,7 @@
  * Tokens expostos ao Tailwind.
  *
  * As três cores semânticas entram aqui, e não só em `:root`, porque registrá-las
- * no `@theme` gera as utilidades (`text-danger`, `bg-warning/10`,
+ * no `@theme` gera as utilidades (`text-error`, `bg-warning/10`,
  * `border-success/40`) com modificador de opacidade. É isso que permite ao
  * código escrever intenção em vez de tom — antes havia 49 classes cruas do
  * Tailwind (`red-500`, `amber-400`, `orange-900`…) espalhadas por 20 arquivos,
@@ -20,7 +20,7 @@
 
   --color-success: #2ED389;
   --color-warning: #FF8C42;
-  --color-danger: #E8392F;
+  --color-error: #E8392F;
 }
 
 @layer base {
@@ -60,20 +60,15 @@
 
     /*
      * Espelho das cores semânticas do `@theme`, para quem precisa de
-     * `var(--danger)` em CSS puro ou em valor arbitrário. Mesmos valores:
+     * `var(--error)` em CSS puro ou em valor arbitrário. Mesmos valores:
      * mudar um exige mudar o outro.
      */
     --success: var(--color-success);
     --success-foreground: #04150C;
     --warning: var(--color-warning);
     --warning-foreground: #1A0C02;
-    --danger: var(--color-danger);
-    --danger-foreground: #FFFFFF;
-
-    /* Nome herdado de `destructive`, mantido porque `button.tsx` expõe a
-       variante com esse nome e há código consumindo a variável. */
-    --destructive: var(--color-danger);
-    --destructive-foreground: #FFFFFF;
+    --error: var(--color-error);
+    --error-foreground: #FFFFFF;
   }
 
   * {

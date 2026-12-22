@@ -17,8 +17,8 @@ const variantClasses: Record<BadgeVariant, string> = {
    * convite a divergirem de novo. Quem separa os casos é o rótulo, que sempre
    * acompanha a cor.
    */
-  failed: 'bg-danger/15 text-danger border border-danger/30',
-  blocked: 'bg-danger/25 text-danger border border-danger/45',
+  failed: 'bg-error/15 text-error border border-error/30',
+  blocked: 'bg-error/25 text-error border border-error/45',
   warning: 'bg-warning/15 text-warning border border-warning/30',
   // Aguardando decisão: dourado sem preenchimento, para não parecer confirmado.
   pending: 'bg-transparent text-[var(--primary)] border border-dashed border-[var(--primary)]/50',

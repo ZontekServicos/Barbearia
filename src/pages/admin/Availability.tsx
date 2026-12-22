@@ -76,8 +76,8 @@ const LOOK: Record<string, { label: string; chip: string; cell: string }> = {
   },
   BLOCK: {
     label: 'Bloqueado',
-    chip: 'bg-danger/15 border-danger/50 text-danger',
-    cell: 'border-danger/45 bg-danger/10 text-danger/90 hover:border-danger/70',
+    chip: 'bg-error/15 border-error/50 text-error',
+    cell: 'border-error/45 bg-error/10 text-error/90 hover:border-error/70',
   },
   OUTSIDE_HOURS: {
     label: 'Fora do expediente',
@@ -243,8 +243,8 @@ export default function Availability() {
       </div>
 
       {state.kind === 'error' ? (
-        <div role="alert" className="rounded-2xl border border-danger/40 bg-danger/10 p-5 text-center">
-          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-2" />
+        <div role="alert" className="rounded-2xl border border-error/40 bg-error/10 p-5 text-center">
+          <AlertCircle className="h-8 w-8 text-error mx-auto mb-2" />
           <p className="text-sm text-[var(--foreground)] mb-3">{state.message}</p>
           <Button variant="outline" size="sm" onClick={reload}>Tentar novamente</Button>
         </div>
@@ -368,7 +368,7 @@ function ReleaseButton({ id, onDone }: { id: string; onDone: () => void }) {
       >
         <Unlock className="h-3.5 w-3.5 mr-1.5" /> Liberar
       </Button>
-      {error ? <p role="alert" className="text-[11px] text-danger mt-1">{error}</p> : null}
+      {error ? <p role="alert" className="text-[11px] text-error mt-1">{error}</p> : null}
     </div>
   )
 }
@@ -439,7 +439,7 @@ function SlotActions({
             Motivo
           </label>
           <Input id="slot-reason" value={reason} onChange={event => setReason(event.target.value)} maxLength={160} placeholder="Consulta médica" autoFocus />
-          {error ? <p role="alert" className="text-xs text-danger mt-2">{error}</p> : null}
+          {error ? <p role="alert" className="text-xs text-error mt-2">{error}</p> : null}
           <Button type="submit" className="w-full mt-4" disabled={busy}>
             <Lock className="h-4 w-4 mr-1.5" /> {busy ? 'Bloqueando…' : 'Bloquear horário'}
           </Button>
@@ -452,7 +452,7 @@ function SlotActions({
           <p className="text-sm text-[var(--muted-foreground)] mb-4">
             Liberar desfaz o bloqueio inteiro, que pode cobrir mais horários que este.
           </p>
-          {error ? <p role="alert" className="text-xs text-danger mb-2">{error}</p> : null}
+          {error ? <p role="alert" className="text-xs text-error mb-2">{error}</p> : null}
           <Button className="w-full" disabled={busy} onClick={() => void run(() => deleteBlock(slot.blockId!))}>
             <Unlock className="h-4 w-4 mr-1.5" /> {busy ? 'Liberando…' : 'Liberar horário'}
           </Button>
@@ -529,7 +529,7 @@ function RangeDialog({ date, onClose, onDone }: { date: string; onClose: () => v
         </div>
         <label htmlFor="range-reason" className="block text-xs font-semibold tracking-widest uppercase text-[var(--muted-foreground)] mb-1.5">Motivo</label>
         <Input id="range-reason" value={reason} onChange={event => setReason(event.target.value)} maxLength={160} placeholder="Entrega de material" />
-        {error ? <p role="alert" className="text-xs text-danger mt-2">{error}</p> : null}
+        {error ? <p role="alert" className="text-xs text-error mt-2">{error}</p> : null}
         <div className="flex gap-2 mt-4">
           <Button type="button" variant="outline" className="flex-1" onClick={onClose}>Cancelar</Button>
           <Button type="submit" className="flex-1" disabled={busy}>{busy ? 'Bloqueando…' : 'Bloquear'}</Button>
@@ -575,7 +575,7 @@ function WholeDayDialog({ date, onClose, onDone }: { date: string; onClose: () =
       >
         <label htmlFor="day-reason" className="block text-xs font-semibold tracking-widest uppercase text-[var(--muted-foreground)] mb-1.5">Motivo</label>
         <Input id="day-reason" value={reason} onChange={event => setReason(event.target.value)} maxLength={160} placeholder="Feriado" autoFocus />
-        {error ? <p role="alert" className="text-xs text-danger mt-2">{error}</p> : null}
+        {error ? <p role="alert" className="text-xs text-error mt-2">{error}</p> : null}
         <div className="flex gap-2 mt-4">
           <Button type="button" variant="outline" className="flex-1" onClick={onClose}>Cancelar</Button>
           <Button type="submit" className="flex-1" disabled={busy}>{busy ? 'Bloqueando…' : 'Bloquear o dia'}</Button>

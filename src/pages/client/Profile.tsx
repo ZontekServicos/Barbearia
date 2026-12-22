@@ -103,7 +103,7 @@ export default function Profile() {
         {editingName ? (
           <form onSubmit={saveName} className="space-y-3">
             <Input label="Nome completo" value={editedName} onChange={event => setEditedName(event.target.value)} maxLength={120} required autoComplete="name" />
-            {nameError && <p role="alert" className="text-sm text-danger">{nameError}</p>}
+            {nameError && <p role="alert" className="text-sm text-error">{nameError}</p>}
             <div className="flex gap-2">
               <Button type="submit" className="h-11" disabled={savingName || editedName.trim().length < 2}>{savingName ? "Salvando..." : "Salvar nome"}</Button>
               <Button type="button" variant="outline" className="h-11" disabled={savingName} onClick={() => setEditingName(false)}>Cancelar</Button>
@@ -137,7 +137,7 @@ export default function Profile() {
             label: "Faltas",
             value: stats?.missed ?? "—",
             icon: AlertTriangle,
-            color: "text-danger",
+            color: "text-error",
           },
         ].map(({ label, value, icon: Icon, color }) => (
           <Card key={label} className="p-4">
@@ -254,7 +254,7 @@ function ChangePasswordSection() {
       </div>
 
       {error && (
-        <p role="alert" className="rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">
+        <p role="alert" className="rounded-lg border border-error/40 bg-error/10 px-3 py-2 text-sm text-error">
           {error}
         </p>
       )}
