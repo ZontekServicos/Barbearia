@@ -132,7 +132,7 @@ describe("montagem do BR Code", () => {
     for (const pixKey of [
       "5f79a1c2-3b4d-4e5f-8a9b-0c1d2e3f8c21", // aleatória
       "+5571999990000", // telefone
-      "contato@erickcorttes.com.br", // e-mail
+      "contato@italocortes.com.br", // e-mail
       "12345678901", // CPF
       "12345678000199", // CNPJ
     ]) {
@@ -161,7 +161,7 @@ describe("validação de BR Code", () => {
 describe("máscara da chave Pix", () => {
   it("encurta chaves longas e preserva as curtas", () => {
     assert.equal(maskPixKey("5f79a1c2-3b4d-4e5f-8a9b-0c1d2e3f8c21"), "5f79…8c21")
-    assert.equal(maskPixKey("contato@erickcorttes.com.br"), "cont…m.br")
+    assert.equal(maskPixKey("contato@italocortes.com.br"), "cont…m.br")
     // Curta o bastante para não haver o que esconder.
     assert.equal(maskPixKey("12345"), "12345")
   })

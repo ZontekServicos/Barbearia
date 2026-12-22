@@ -1,4 +1,4 @@
-// ErickCorttes Barbearia — usuários, autenticação por telefone + senha,
+// Italo Cortes Barbearia — usuários, autenticação por telefone + senha,
 // agenda e auditoria administrativa.
 
 generator client {

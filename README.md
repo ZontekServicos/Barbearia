@@ -1,4 +1,4 @@
-# ErickCorttes Barbearia
+# Italo Cortes Barbearia
 
 Frontend React 19 + Vite 8 + Tailwind 4 e API Node.js + Express 5 + Prisma 7.10 + PostgreSQL.
 

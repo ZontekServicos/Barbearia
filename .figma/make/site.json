@@ -1,5 +1,5 @@
 {
-  "description": "Conheça os serviços e explore a demonstração de agendamento da ErickCorttes Barbearia.",
+  "description": "Barbearia Italo Cortes em Salvador. Corte, barba, pigmentação, luzes e sobrancelha com agendamento online pelo celular.",
   "robots": {
     "index": false
   },
@@ -7,7 +7,7 @@
     "addBypassLinks": false,
     "ignoreReducedMotion": false
   },
-  "title": "ERICKCORTTES BARBEARIA",
+  "title": "Italo Cortes | Barbearia de Luxo",
   "language": "pt-BR",
   "icons": {
     "icon": "/brand/favicon.png"
