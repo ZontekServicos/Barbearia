@@ -1,10 +1,11 @@
 import { PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH, passwordLength, passwordsMatch } from "@/lib/password"
+import { cn } from '@/lib/utils'
 import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { Phone, Scissors, Star, AlertTriangle, LogOut, Lock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card } from "@/components/ui/card"
+import { Card, cardSurface } from '@/components/ui/card'
 import { useAuth } from "@/context/AuthContext"
 import { listMyAppointments } from "@/services/booking"
 import { changePassword } from "@/services/auth"
@@ -82,7 +83,7 @@ export default function Profile() {
   return (
     <div>
       {/* Header — personal data grouped into a single bronze block */}
-      <div className="flex items-center gap-4 border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl p-4 mb-8">
+      <div className={cn(cardSurface, 'flex items-center gap-4 p-4 mb-8')}>
         <div className="w-16 h-16 rounded-2xl bg-[var(--primary)]/20 border border-[var(--primary)]/30 flex items-center justify-center shrink-0">
           <span className="text-2xl font-bold text-[var(--primary)]">
             {initial}
@@ -164,7 +165,7 @@ export default function Profile() {
           <Link
             key={item.to}
             to={item.to}
-            className="flex items-center justify-between p-4 border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-xl hover:border-[var(--primary)]/45 transition-all"
+            className={cn(cardSurface, 'flex items-center justify-between p-4 rounded-xl hover:border-[var(--primary)]/45 transition-all')}
           >
             <span className="text-sm font-medium">{item.label}</span>
             <span className="text-[var(--muted-foreground)]">→</span>
@@ -231,7 +232,7 @@ function ChangePasswordSection() {
       <div className="mb-8">
         <button
           onClick={() => setOpen(true)}
-          className="w-full flex items-center justify-between p-4 border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-xl hover:border-[var(--primary)]/45 transition-all"
+          className={cn(cardSurface, 'w-full flex items-center justify-between p-4 rounded-xl hover:border-[var(--primary)]/45 transition-all')}
         >
           <span className="flex items-center gap-2 text-sm font-medium">
             <Lock className="h-4 w-4 text-[var(--primary)]" />
@@ -246,7 +247,7 @@ function ChangePasswordSection() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mb-8 border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-xl p-4 space-y-4"
+      className={cn(cardSurface, 'mb-8 rounded-xl p-4 space-y-4')}
     >
       <div className="flex items-center gap-2">
         <Lock className="h-4 w-4 text-[var(--primary)]" />

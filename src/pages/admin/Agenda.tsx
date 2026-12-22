@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { cardSurface, emptySurface } from '@/components/ui/card'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, LayoutList, AlertCircle, RefreshCw, Wallet } from 'lucide-react'
 import { StatusBadge } from '@/components/ui/badge'
@@ -159,7 +160,7 @@ export default function Agenda() {
       </div>
 
       {/* Faixa da semana */}
-      <div className="border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl p-4 mb-6">
+      <div className={cn(cardSurface, 'p-4 mb-6')}>
         <div className="flex items-center justify-between mb-3">
           <button
             aria-label="Semana anterior"
@@ -230,7 +231,7 @@ export default function Agenda() {
             </Button>
           </div>
         ) : dayAppointments.length === 0 ? (
-          <div className="border border-dashed border-[var(--primary)]/25 bg-[var(--surface-bronze)] rounded-2xl p-12 text-center">
+          <div className={cn(emptySurface, 'p-12 text-center')}>
             <LayoutList className="h-10 w-10 text-[var(--muted-foreground)]/40 mx-auto mb-3" />
             <p className="text-[var(--muted-foreground)] text-sm">Nenhum atendimento neste dia.</p>
           </div>
@@ -241,7 +242,8 @@ export default function Agenda() {
                 key={appointment.id}
                 to={`/admin/agenda/${appointment.id}`}
                 className={cn(
-                  'flex flex-wrap sm:flex-nowrap items-center gap-3 p-4 border border-[var(--primary)]/20 border-l-4 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-xl hover:border-[var(--primary)]/45 transition-all',
+                  cardSurface,
+                  'flex flex-wrap sm:flex-nowrap items-center gap-3 p-4 border-l-4 rounded-xl hover:border-[var(--primary)]/45 transition-all',
                   statusColor(appointment.status)
                 )}
               >

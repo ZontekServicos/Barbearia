@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
+import { cn } from '@/lib/utils'
 import { Link } from 'react-router-dom'
 import { Clock, X, AlertCircle, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { StatusBadge } from '@/components/ui/badge'
-import { Card } from '@/components/ui/card'
+import { Card, cardSurface, emptySurface } from '@/components/ui/card'
 import { Modal } from '@/components/ui/Modal'
 import { Logo } from '@/components/Logo'
 import { ApiError } from '@/services/api'
@@ -91,7 +92,7 @@ export default function Appointments() {
             <h3 className="text-xs font-semibold tracking-widest text-[var(--primary)] uppercase mb-3">Próximos</h3>
 
             {upcoming.length === 0 ? (
-              <div className="border border-dashed border-[var(--primary)]/25 bg-[var(--surface-bronze)] rounded-2xl p-8 text-center">
+              <div className={cn(emptySurface, 'p-8 text-center')}>
                 <Logo className="h-10 w-10 text-[var(--muted-foreground)]/40 mx-auto mb-3" />
                 <p className="text-[var(--muted-foreground)] text-sm mb-4">Você ainda não possui agendamentos futuros.</p>
                 <Button asChild size="sm">
@@ -103,7 +104,7 @@ export default function Appointments() {
                 {upcoming.map(appointment => (
                   <div
                     key={appointment.id}
-                    className="border border-[var(--primary)]/30 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl p-4"
+                    className={cn(cardSurface, 'border-[var(--primary)]/30 p-4')}
                   >
                     <div className="flex items-start justify-between mb-3">
                       <div>

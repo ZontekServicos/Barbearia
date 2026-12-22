@@ -1,4 +1,5 @@
 import { generateTemporaryPassword } from "@/lib/password"
+import { cn } from '@/lib/utils'
 import { useCallback, useEffect, useState } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import {
@@ -7,7 +8,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge, StatusBadge } from '@/components/ui/badge'
-import { Card } from '@/components/ui/card'
+import { Card, cardSurface, emptySurface, panelSurface } from '@/components/ui/card'
 import { ApiError } from '@/services/api'
 import { getUser, resetUserPassword, updateUserStatus } from '@/services/admin'
 import { getCustomerDossier, type CustomerSummary } from '@/services/admin-booking'
@@ -149,7 +150,7 @@ function ClientProfileContent() {
   return (
     <div className="max-w-2xl">
       {toast && (
-        <div role="status" className="fixed top-4 right-4 left-4 sm:left-auto z-50 bg-[var(--card)] border border-[var(--primary)]/40 text-[var(--foreground)] px-4 py-3 rounded-xl text-sm shadow-xl">
+        <div role="status" className={cn(panelSurface, 'fixed top-4 right-4 left-4 sm:left-auto z-50 border-[var(--primary)]/40 text-[var(--foreground)] px-4 py-3 rounded-xl text-sm shadow-xl')}>
           {toast}
         </div>
       )}
@@ -163,7 +164,7 @@ function ClientProfileContent() {
       </button>
 
       {/* Identidade */}
-      <div className="flex items-center gap-4 border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl p-4 mb-6">
+      <div className={cn(cardSurface, 'flex items-center gap-4 p-4 mb-6')}>
         <div className="w-16 h-16 rounded-2xl bg-[var(--primary)]/20 border border-[var(--primary)]/30 flex items-center justify-center shrink-0">
           <span className="text-2xl font-bold text-[var(--primary)]">
             {(client.fullName ?? '?').charAt(0).toUpperCase()}
@@ -288,7 +289,7 @@ function ClientProfileContent() {
           Histórico
         </h3>
         {history.length === 0 ? (
-          <div className="border border-dashed border-[var(--primary)]/25 bg-[var(--surface-bronze)] rounded-2xl p-8 text-center">
+          <div className={cn(emptySurface, 'p-8 text-center')}>
             <CalendarCheck className="h-10 w-10 text-[var(--muted-foreground)]/40 mx-auto mb-3" />
             <p className="text-sm text-[var(--muted-foreground)]">
               Este cliente ainda não possui agendamentos.

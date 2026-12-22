@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { cardSurface, emptySurface, rowSurface } from '@/components/ui/card'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   CalendarPlus, UserPlus, Scissors, TrendingUp,
@@ -86,7 +88,7 @@ export default function Dashboard() {
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {kpis.map(({ label, value, icon: Icon, color, bg }) => (
-          <div key={label} className="border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl p-5">
+          <div key={label} className={cn(cardSurface, 'p-5')}>
             <div className={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center mb-4`}>
               <Icon className={`h-5 w-5 ${color}`} />
             </div>
@@ -127,7 +129,7 @@ export default function Dashboard() {
         {loading ? (
           <p role="status" className="text-sm text-[var(--muted-foreground)]">Carregando atendimentos…</p>
         ) : upcoming.length === 0 ? (
-          <div className="border border-dashed border-[var(--primary)]/25 bg-[var(--surface-bronze)] rounded-2xl p-8 text-center">
+          <div className={cn(emptySurface, 'p-8 text-center')}>
             <Calendar className="h-10 w-10 text-[var(--muted-foreground)]/40 mx-auto mb-3" />
             <p className="text-[var(--muted-foreground)] text-sm">Nenhum atendimento restante hoje.</p>
           </div>
@@ -137,7 +139,7 @@ export default function Dashboard() {
               <Link
                 key={appointment.id}
                 to={`/admin/agenda/${appointment.id}`}
-                className="flex items-center justify-between p-4 border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-xl hover:border-[var(--primary)]/45 transition-all"
+                className={cn(cardSurface, 'flex items-center justify-between p-4 rounded-xl hover:border-[var(--primary)]/45 transition-all')}
               >
                 <div className="flex items-center gap-4">
                   <span className="font-mono text-sm font-bold text-[var(--primary)] w-12 shrink-0 tabular-nums">
@@ -170,7 +172,7 @@ export default function Dashboard() {
           <h3 className="text-xs font-semibold tracking-widest text-[var(--muted-foreground)] uppercase mb-3">Concluídos hoje</h3>
           <div className="space-y-2">
             {completed.map(appointment => (
-              <div key={appointment.id} className="flex items-center justify-between px-4 py-3 border border-[var(--border)] bg-[var(--card)]/60 rounded-xl">
+              <div key={appointment.id} className={cn(rowSurface, 'flex items-center justify-between px-4 py-3')}>
                 <div className="flex items-center gap-4">
                   <span className="font-mono text-sm text-[var(--muted-foreground)] w-12 shrink-0 tabular-nums">
                     {appointment.startsAtClock}

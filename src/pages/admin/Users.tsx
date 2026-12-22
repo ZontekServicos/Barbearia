@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
+import { cardSurface, emptySurface } from '@/components/ui/card'
 import {
   Search,
   Users as UsersIcon,
@@ -171,7 +172,7 @@ export default function AdminUsers() {
           Carregando usuários…
         </p>
       ) : users.length === 0 ? (
-        <div className="border border-dashed border-[var(--primary)]/25 bg-[var(--surface-bronze)] rounded-2xl p-8 text-center">
+        <div className={cn(emptySurface, 'p-8 text-center')}>
           <UsersIcon className="h-10 w-10 text-[var(--muted-foreground)]/40 mx-auto mb-3" />
           <p className="text-[var(--muted-foreground)] text-sm">
             Nenhum usuário{" "}
@@ -189,7 +190,7 @@ export default function AdminUsers() {
             return (
               <div
                 key={user.id}
-                className="border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl p-4"
+                className={cn(cardSurface, 'p-4')}
               >
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="min-w-0">

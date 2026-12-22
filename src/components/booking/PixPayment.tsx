@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { cardSurfaceFlat } from '@/components/ui/card'
 import { Copy, MessageCircle, QrCode } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ApiError } from '@/services/api'
@@ -159,7 +161,7 @@ export default function PixPayment({
   return (
     <section
       aria-labelledby="pix-heading"
-      className="rounded-2xl border border-[var(--primary)]/30 bg-[var(--surface-bronze)] p-4 space-y-4"
+      className={cn(cardSurfaceFlat, 'border-[var(--primary)]/30 p-4 space-y-4')}
     >
       <header className="text-center">
         <h2

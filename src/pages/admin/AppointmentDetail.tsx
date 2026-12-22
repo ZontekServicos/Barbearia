@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { cardSurface, panelSurface } from '@/components/ui/card'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import {
   ArrowLeft, Phone, User, Scissors, Clock, Calendar, DollarSign,
@@ -158,7 +160,7 @@ export default function AppointmentDetail() {
   return (
     <div className="max-w-xl">
       {toast && (
-        <div role="status" className="fixed top-4 right-4 left-4 sm:left-auto z-50 bg-[var(--card)] border border-success/50 text-success px-4 py-3 rounded-xl text-sm shadow-xl">
+        <div role="status" className={cn(panelSurface, 'fixed top-4 right-4 left-4 sm:left-auto z-50 border-success/50 text-success px-4 py-3 rounded-xl text-sm shadow-xl')}>
           {toast}
         </div>
       )}
@@ -176,7 +178,7 @@ export default function AppointmentDetail() {
         <StatusBadge status={appointment.status} />
       </div>
 
-      <div className="border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl overflow-hidden mb-6">
+      <div className={cn(cardSurface, 'overflow-hidden mb-6')}>
         <div className="p-5 border-b border-[var(--primary)]/20 bg-[var(--primary)]/8">
           <p className="text-xs text-[var(--primary)] font-semibold tracking-widest uppercase">Detalhes</p>
         </div>
@@ -211,7 +213,7 @@ export default function AppointmentDetail() {
         </div>
       )}
 
-      <div className="border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl p-5 space-y-2">
+      <div className={cn(cardSurface, 'p-5 space-y-2')}>
         <p className="text-xs font-semibold tracking-widest text-[var(--muted-foreground)] uppercase mb-3">Ações</p>
 
         {actionError && (

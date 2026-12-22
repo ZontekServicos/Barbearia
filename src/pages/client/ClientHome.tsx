@@ -4,7 +4,7 @@ import { Link } from "react-router-dom"
 import { CalendarPlus, Clock, Scissors, AlertCircle, RefreshCw } from "lucide-react"
 import { StatusBadge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { cardSurface } from "@/components/ui/card"
+import { cardSurface, emptySurface } from '@/components/ui/card'
 import { cn } from "@/lib/utils"
 import { Logo } from "@/components/Logo"
 import { ApiError } from "@/services/api"
@@ -63,7 +63,7 @@ export default function ClientHome() {
       {/* Ação prioritária */}
       <Link
         to="/client/schedule"
-        className="block border border-[var(--primary)]/35 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl p-5 mb-6 hover:border-[var(--primary)]/60 transition-all group"
+        className={cn(cardSurface, 'block border-[var(--primary)]/35 p-5 mb-6 hover:border-[var(--primary)]/60 transition-all group')}
       >
         <div className="flex items-center justify-between">
           <div>
@@ -108,7 +108,7 @@ export default function ClientHome() {
             Carregando…
           </p>
         ) : upcoming.length === 0 ? (
-          <div className="border border-dashed border-[var(--primary)]/25 bg-[var(--surface-bronze)] rounded-xl p-6 text-center">
+          <div className={cn(emptySurface, 'rounded-xl p-6 text-center')}>
             <Logo className="h-8 w-8 text-[var(--muted-foreground)]/40 mx-auto mb-2" />
             <p className="text-sm text-[var(--muted-foreground)]">Nenhum agendamento futuro.</p>
           </div>
@@ -117,7 +117,7 @@ export default function ClientHome() {
             {upcoming.map(appointment => (
               <div
                 key={appointment.id}
-                className="border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-xl p-4 flex items-center justify-between"
+                className={cn(cardSurface, 'rounded-xl p-4 flex items-center justify-between')}
               >
                 <div>
                   <p className="font-semibold text-sm">{appointment.serviceName}</p>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { cardSurface, cardSurfaceFlat } from '@/components/ui/card'
 import { AlertTriangle, BadgeCheck, Check, Clock, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ApiError } from '@/services/api'
@@ -124,7 +125,7 @@ export default function PaymentSection({
     <section
       aria-labelledby="pagamento-heading"
       className={cn(
-        'border bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl p-5',
+        cn(cardSurface, 'p-5'),
         tone,
       )}
     >
@@ -395,7 +396,7 @@ function ConfirmDialog({
             : 'O agendamento continua aguardando pagamento e o cliente pode tentar de novo enquanto o prazo não vencer.'}
         </p>
 
-        <dl className="space-y-2 rounded-xl border border-[var(--border)]/60 bg-[var(--surface-bronze)] p-3 mb-5">
+        <dl className={cn(cardSurfaceFlat, 'space-y-2 rounded-xl border-[var(--border)]/60 p-3 mb-5')}>
           <Row label="Cliente" value={appointment.customer.fullName ?? appointment.customer.phoneFormatted} />
           <Row label="Serviço" value={appointment.serviceName} />
           <Row label="Valor" value={`R$ ${appointment.payment?.amountFormatted ?? ''}`} />

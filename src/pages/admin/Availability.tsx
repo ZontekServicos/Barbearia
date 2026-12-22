@@ -5,7 +5,7 @@ import {
   RefreshCw, Unlock, X,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { cardSurface } from '@/components/ui/card'
+import { cardFillFlat, cardSurface } from '@/components/ui/card'
 import ScheduleOpenings from '@/components/admin/ScheduleOpenings'
 import { Input } from '@/components/ui/input'
 import { Modal } from '@/components/ui/Modal'
@@ -67,7 +67,7 @@ const LOOK: Record<string, { label: string; chip: string; cell: string }> = {
   FREE: {
     label: 'Livre',
     chip: 'bg-[var(--primary)]/15 border-[var(--primary)]/40 text-[var(--primary)]',
-    cell: 'border-[var(--primary)]/25 bg-[var(--surface-bronze)] text-[var(--foreground)] hover:border-[var(--primary)]/60',
+    cell: cn(cardFillFlat, 'border-[var(--primary)]/25 text-[var(--foreground)] hover:border-[var(--primary)]/60'),
   },
   APPOINTMENT: {
     label: 'Agendado',
@@ -198,7 +198,7 @@ export default function Availability() {
             id="service"
             value={serviceId ?? ''}
             onChange={event => setServiceId(event.target.value)}
-            className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 text-sm text-[var(--foreground)]"
+            className="min-h-11 w-full rounded-xl border border-[var(--input-border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)]"
           >
             {services.map(service => (
               <option key={service.id} value={service.id}>

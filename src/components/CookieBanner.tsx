@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { panelSurface } from '@/components/ui/card'
 import { Link } from 'react-router-dom'
 import { Cookie, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -98,7 +100,7 @@ export default function CookieBanner() {
     >
       <div
         ref={card}
-        className="pointer-events-auto mx-auto max-w-2xl rounded-2xl border border-[var(--primary)]/30 bg-[var(--card)] shadow-[0_4px_24px_rgba(0,0,0,0.45)] p-4 sm:p-5"
+        className={cn(panelSurface, 'pointer-events-auto mx-auto max-w-2xl border-[var(--primary)]/30 p-4 sm:p-5')}
       >
         <div className="flex items-start gap-3">
           <Cookie aria-hidden="true" className="h-5 w-5 text-[var(--primary)] shrink-0 mt-0.5" />

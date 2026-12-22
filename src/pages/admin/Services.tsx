@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { cardFillFlat, cardFillMuted, cardSurfaceFlat, emptySurface } from '@/components/ui/card'
 import { Scissors, Plus, Edit2, Clock, DollarSign, X, Check, Power, AlertCircle, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -59,7 +61,7 @@ function ServiceForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border border-[var(--primary)]/30 bg-[var(--surface-bronze)] rounded-2xl p-5 space-y-4">
+    <form onSubmit={handleSubmit} className={cn(cardSurfaceFlat, 'border-[var(--primary)]/30 p-5 space-y-4')}>
       <div className="grid grid-cols-2 gap-4">
         <div className="col-span-2">
           <Input
@@ -200,7 +202,7 @@ export default function Services() {
           </Button>
         </div>
       ) : services.length === 0 ? (
-        <div className="border border-dashed border-[var(--primary)]/25 bg-[var(--surface-bronze)] rounded-2xl p-8 text-center">
+        <div className={cn(emptySurface, 'p-8 text-center')}>
           <Scissors className="h-10 w-10 text-[var(--muted-foreground)]/40 mx-auto mb-3" />
           <p className="text-sm text-[var(--muted-foreground)]">
             Nenhum serviço cadastrado ainda.
@@ -218,7 +220,10 @@ export default function Services() {
                   saving={saving}
                 />
               ) : (
-                <div className={`border rounded-2xl p-5 transition-all ${service.active ? 'border-[var(--primary)]/20 bg-[var(--surface-bronze)]' : 'border-[var(--border)]/50 bg-[var(--card)]/50'}`}>
+                <div className={cn(
+                  'rounded-2xl border p-5 transition-all',
+                  service.active ? cardFillFlat : cardFillMuted
+                )}>
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 flex items-center justify-center">

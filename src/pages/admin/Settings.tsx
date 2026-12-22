@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
+import { cn } from '@/lib/utils'
 import { CalendarClock, Info } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
+import { Card, cardSurfaceFlat } from '@/components/ui/card'
 
 /**
  * Configurações.
@@ -27,7 +28,7 @@ export default function Settings() {
         </p>
       </div>
 
-      <section className="border border-[var(--primary)]/25 bg-[var(--surface-bronze)] rounded-2xl p-5">
+      <section className={cn(cardSurfaceFlat, 'border-[var(--primary)]/25 p-5')}>
         <div className="flex items-start gap-3">
           <CalendarClock className="h-5 w-5 text-[var(--primary)] shrink-0 mt-0.5" />
           <div className="min-w-0">

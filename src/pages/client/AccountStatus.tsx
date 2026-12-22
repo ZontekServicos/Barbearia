@@ -1,4 +1,6 @@
 import { Link, Navigate, useNavigate } from "react-router-dom"
+import { cn } from '@/lib/utils'
+import { cardSurfaceRaised } from '@/components/ui/card'
 import { useBarbershopWhatsapp } from "@/hooks/useBarbershopWhatsapp"
 import { Clock, ShieldAlert, RefreshCw, LogOut } from "lucide-react"
 import { useState } from "react"
@@ -45,7 +47,7 @@ function StatusShell({
           </span>
         </div>
 
-        <div className="border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_12px_36px_rgba(0,0,0,0.45)] rounded-2xl p-5 sm:p-6 text-center">
+        <div className={cn(cardSurfaceRaised, 'p-5 sm:p-6 text-center')}>
           <div className="w-11 h-11 rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 flex items-center justify-center mx-auto mb-3">
             {icon}
           </div>

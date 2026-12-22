@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { cardSurface, emptySurface } from '@/components/ui/card'
 import { Link } from 'react-router-dom'
 import { Search, Users, Phone, Calendar, AlertCircle, RefreshCw } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -109,7 +111,7 @@ export default function Clients() {
           </Button>
         </div>
       ) : clients.length === 0 ? (
-        <div className="border border-dashed border-[var(--primary)]/25 bg-[var(--surface-bronze)] rounded-2xl p-12 text-center">
+        <div className={cn(emptySurface, 'p-12 text-center')}>
           <Users className="h-10 w-10 text-[var(--muted-foreground)]/40 mx-auto mb-3" />
           <p className="text-[var(--muted-foreground)] text-sm">
             {query
@@ -123,7 +125,7 @@ export default function Clients() {
             <Link
               key={client.id}
               to={`/admin/clients/${client.id}`}
-              className="flex items-center justify-between p-4 border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-xl hover:border-[var(--primary)]/45 transition-all"
+              className={cn(cardSurface, 'flex items-center justify-between p-4 rounded-xl hover:border-[var(--primary)]/45 transition-all')}
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-full bg-[var(--primary)]/10 border border-[var(--primary)]/30 flex items-center justify-center text-sm font-bold text-[var(--primary)] shrink-0">

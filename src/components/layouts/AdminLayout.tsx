@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { chromeBlurSurface, chromeSurface } from '@/components/ui/card'
 import { Link, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, Calendar, CalendarOff, Users, UserCheck, Scissors,
@@ -44,7 +45,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="absolute inset-0 bg-black/80" />
       </div>
       {/* Sidebar desktop */}
-      <aside className="hidden md:flex w-60 flex-col border-r border-[var(--border)] bg-[var(--card)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] flex-shrink-0">
+      <aside className={cn(chromeSurface, 'hidden md:flex w-60 flex-col border-r border-[var(--border)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] flex-shrink-0')}>
         <div className="p-6 border-b border-[var(--border)]">
           <div className="flex items-center gap-2">
             <img src="/brand/app-icon.png" alt="" width="256" height="256" className="h-10 w-10 object-contain shrink-0" />
@@ -95,7 +96,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         const rect = event.currentTarget.getBoundingClientRect()
         if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setMobileOpen(false)
       }} onKeyDown={containDialogFocus} ref={menuRef} aria-label="Navegação administrativa" onCancel={event => { event.preventDefault(); setMobileOpen(false) }}
-        className="fixed inset-y-0 left-0 right-auto m-0 h-dvh max-h-dvh w-72 max-w-[calc(100%-2rem)] border-r border-[var(--border)] bg-[var(--card)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] text-[var(--foreground)] p-0 backdrop:bg-black/70">
+        className={cn(chromeSurface, 'fixed inset-y-0 left-0 right-auto m-0 h-dvh max-h-dvh w-72 max-w-[calc(100%-2rem)] border-r border-[var(--border)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] text-[var(--foreground)] p-0 backdrop:bg-black/70')}>
 
         <div className="p-5 border-b border-[var(--border)] flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -133,7 +134,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Mobile header */}
-        <header className="md:hidden sticky top-0 z-20 bg-[var(--card)]/90 backdrop-blur border-b border-[var(--border)] px-4 py-3 flex items-center gap-3">
+        <header className={cn(chromeBlurSurface, 'md:hidden sticky top-0 z-20 border-b border-[var(--border)] px-4 py-3 flex items-center gap-3')}>
           <button
             ref={triggerRef}
             aria-label="Abrir menu"

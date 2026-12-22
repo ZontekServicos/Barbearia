@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { cardFillFlat, cardSurfaceFlat } from '@/components/ui/card'
 import { Link, useParams } from 'react-router-dom'
 import {
   AlertCircle, Check, Clock, Hourglass, MessageCircle, RefreshCw, XCircle,
@@ -408,7 +409,7 @@ function Details({ view }: { view: BookingRequestView }) {
   const [year, month, day] = appointment.date.split('-')
 
   return (
-    <dl className="rounded-2xl border border-[var(--primary)]/25 bg-[var(--surface-bronze)] divide-y divide-[var(--border)]/60">
+    <dl className={cn(cardSurfaceFlat, 'border-[var(--primary)]/25 divide-y divide-[var(--border)]/60')}>
       <Row label="Serviço" value={appointment.serviceName} />
       <Row label="Data" value={`${day}/${month}/${year}`} />
       <Row
@@ -502,7 +503,7 @@ function PaymentPanel({
     payment.status === 'PAID'
       ? 'border-[var(--primary)]/40 bg-[var(--primary)]/10'
       : payment.status === 'PENDING'
-        ? 'border-[var(--primary)]/25 bg-[var(--surface-bronze)]'
+        ? cn(cardFillFlat, 'border-[var(--primary)]/25')
         : 'border-[var(--error)]/40 bg-[var(--error)]/10'
 
   return (

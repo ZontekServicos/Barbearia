@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import { chromeBlurSurface } from '@/components/ui/card'
 import { Home, CalendarPlus, Clock, User } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -33,7 +34,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         {children}
       </main>
 
-      <nav aria-label="Navegação do cliente" className="pb-[env(safe-area-inset-bottom)] fixed bottom-0 left-0 right-0 z-20 bg-[var(--card)]/95 backdrop-blur">
+      <nav aria-label="Navegação do cliente" className={cn(chromeBlurSurface, 'pb-[env(safe-area-inset-bottom)] fixed bottom-0 left-0 right-0 z-20')}>
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--primary)]/40 to-transparent" />
         <div className="max-w-md mx-auto flex items-end px-1">
           {navItems.map(({ to, label, icon: Icon, exact }) => {

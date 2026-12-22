@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { cardFill, cardSurface, emptySurface } from '@/components/ui/card'
 import {
   ArrowLeft, Check, Scissors, Clock, Phone, User, Hourglass,
   CalendarCheck, ChevronLeft, ChevronRight, AlertCircle, RefreshCw, MessageCircle
@@ -160,7 +161,7 @@ function ServiceStep({ onSelect, onBack }: { onSelect: (s: Service) => void; onB
       ) : error ? (
         <ErrorState message={error} onRetry={() => void load()} />
       ) : services.length === 0 ? (
-        <div className="border border-dashed border-[var(--primary)]/25 bg-[var(--surface-bronze)] rounded-2xl p-8 text-center">
+        <div className={cn(emptySurface, 'p-8 text-center')}>
           <Scissors className="h-10 w-10 text-[var(--muted-foreground)]/40 mx-auto mb-3" />
           <p className="text-sm text-[var(--muted-foreground)]">
             Nenhum serviço disponível no momento.
@@ -178,7 +179,7 @@ function ServiceStep({ onSelect, onBack }: { onSelect: (s: Service) => void; onB
                   'w-full flex items-center justify-between p-4 rounded-xl border transition-all text-left',
                   selected === service.id
                     ? 'border-[var(--primary)] bg-[var(--primary)]/12'
-                    : 'border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] hover:border-[var(--primary)]/45'
+                    : cn(cardFill, 'hover:border-[var(--primary)]/45')
                 )}
               >
                 <div className="flex items-center gap-3">
@@ -277,7 +278,7 @@ function DateStep({ onSelect, onBack }: { onSelect: (d: Date) => void; onBack: (
         <LoadingState label="Carregando calendário…" />
       ) : (
         <>
-          <div className="border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl p-4 mb-6">
+          <div className={cn(cardSurface, 'p-4 mb-6')}>
             <div className="flex items-center justify-between mb-4">
               <button
                 aria-label="Mês anterior"
@@ -445,7 +446,7 @@ function TimeStep({
       ) : grid.length === 0 ? (
         /* Grade vazia é dia sem expediente (fechado, passado, longe demais) —
            aí não há o que acinzentar e o motivo do dia é a única resposta útil. */
-        <div className="border border-dashed border-[var(--primary)]/25 bg-[var(--surface-bronze)] rounded-2xl p-8 text-center">
+        <div className={cn(emptySurface, 'p-8 text-center')}>
           <Clock className="h-10 w-10 text-[var(--muted-foreground)]/40 mx-auto mb-3" />
           <p className="text-sm text-[var(--muted-foreground)] mb-4">
             {(reason && EMPTY_REASON[reason]) ?? 'Nenhum horário disponível nesta data.'}
@@ -461,7 +462,7 @@ function TimeStep({
                recado é sobre o DIA — nunca sobre um horário específico. */
             <div
               role="status"
-              className="mb-5 rounded-xl border border-dashed border-[var(--primary)]/25 bg-[var(--surface-bronze)] px-4 py-3 text-center text-sm text-[var(--muted-foreground)]"
+              className={cn(emptySurface, 'mb-5 rounded-xl px-4 py-3 text-center text-sm text-[var(--muted-foreground)]')}
             >
               {(reason && EMPTY_REASON[reason]) ?? 'Nenhum horário disponível nesta data.'}
             </div>
@@ -497,7 +498,7 @@ function TimeStep({
                             ? 'border-[var(--primary)]/10 bg-[var(--muted)]/15 text-[var(--muted-foreground)]/45 cursor-not-allowed'
                             : isSelected
                               ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
-                              : 'border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] hover:border-[var(--primary)]/50 hover:bg-[var(--primary)]/10 text-[var(--foreground)]'
+                              : cn(cardFill, 'hover:border-[var(--primary)]/50 hover:bg-[var(--primary)]/10 text-[var(--foreground)]')
                         )}
                       >
                         {slot.startsAtClock}
@@ -574,7 +575,7 @@ function ConfirmStep({
         </div>
       </div>
 
-      <div className="border border-[var(--primary)]/20 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl overflow-hidden mb-6">
+      <div className={cn(cardSurface, 'overflow-hidden mb-6')}>
         <div className="p-4 border-b border-[var(--primary)]/20 bg-[var(--primary)]/8">
           <div className="flex items-center gap-2 text-[var(--primary)] text-sm font-medium">
             <CalendarCheck className="h-4 w-4" />
@@ -905,7 +906,7 @@ function ResumePrompt({
   onDiscard: () => void
 }) {
   return (
-    <div className="border border-[var(--primary)]/25 bg-[var(--surface-bronze)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-2xl p-5 mb-6">
+    <div className={cn(cardSurface, 'border-[var(--primary)]/25 p-5 mb-6')}>
       <h2 className="text-base font-semibold mb-1">Você tem um agendamento em andamento</h2>
       <p className="text-sm text-[var(--muted-foreground)] mb-4">
         Podemos retomar de onde você parou ou começar do zero.

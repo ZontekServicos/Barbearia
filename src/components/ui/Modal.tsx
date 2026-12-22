@@ -1,4 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
+import { cn } from '@/lib/utils'
+import { panelSurface } from '@/components/ui/card'
 
 // Keep Tab inside the dialog, including browsers that otherwise focus browser chrome.
 export function containDialogFocus(event: KeyboardEvent<HTMLDialogElement>) {
@@ -31,7 +33,7 @@ export function Modal({ titleId, onClose, children }: {
   }, [])
   return (
     <dialog onKeyDown={containDialogFocus} ref={ref} aria-labelledby={titleId} onCancel={event => { event.preventDefault(); onClose() }}
-      className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] text-[var(--foreground)] p-6 backdrop:bg-black/70">
+      className={cn(panelSurface, 'fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto text-[var(--foreground)] p-6 backdrop:bg-black/70')}>
       {children}
     </dialog>
   )
