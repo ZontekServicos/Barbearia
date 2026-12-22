@@ -3,6 +3,7 @@ import {
   AlertCircle, CalendarPlus, Check, ChevronDown, Copy, Plus, RefreshCw, Trash2, X,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { cardSurface } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Modal } from '@/components/ui/Modal'
 import { ApiError } from '@/services/api'
@@ -128,7 +129,7 @@ export default function ScheduleOpenings() {
   return (
     <section aria-labelledby="openings-heading">
       {toast && (
-        <div role="status" className="mb-4 rounded-xl border border-green-500/40 bg-green-500/10 px-3.5 py-2.5 text-sm text-green-300">
+        <div role="status" className="mb-4 rounded-xl border border-success/40 bg-success/10 px-3.5 py-2.5 text-sm text-success/90">
           {toast}
         </div>
       )}
@@ -146,8 +147,8 @@ export default function ScheduleOpenings() {
       </p>
 
       {state.kind === 'error' ? (
-        <div role="alert" className="rounded-2xl border border-red-500/40 bg-red-500/10 p-5 text-center">
-          <AlertCircle className="h-8 w-8 text-red-400 mx-auto mb-2" />
+        <div role="alert" className="rounded-2xl border border-danger/40 bg-danger/10 p-5 text-center">
+          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-2" />
           <p className="text-sm mb-3">{state.message}</p>
           <Button variant="outline" size="sm" onClick={reload}>Tentar novamente</Button>
         </div>
@@ -167,14 +168,14 @@ export default function ScheduleOpenings() {
           {ready!.days.every(day => day.closed) && (
             <div
               role="alert"
-              className="mb-4 rounded-xl border border-amber-400/50 bg-amber-400/10 px-4 py-3 flex gap-2.5"
+              className="mb-4 rounded-xl border border-warning/50 bg-warning/10 px-4 py-3 flex gap-2.5"
             >
-              <AlertCircle className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
+              <AlertCircle className="h-4 w-4 text-warning shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-medium text-amber-200">
+                <p className="text-sm font-medium text-warning/90">
                   A agenda está fechada em todos os dias
                 </p>
-                <p className="text-xs text-amber-200/80 mt-1">
+                <p className="text-xs text-warning/70 mt-1">
                   Nenhum horário aceita agendamento agora, e a página pública não mostra
                   nada para o cliente. Abra ao menos um dia abaixo.
                 </p>
@@ -188,7 +189,7 @@ export default function ScheduleOpenings() {
               const ranges = day?.ranges ?? []
               const expanded = open === weekday
               return (
-                <li key={weekday} className="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+                <li key={weekday} className={cn(cardSurface, "rounded-2xl overflow-hidden")}>
                   <button
                     type="button"
                     aria-expanded={expanded}
@@ -260,7 +261,7 @@ export default function ScheduleOpenings() {
               {ready!.overrides.map(override => (
                 <li
                   key={override.date}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-3"
+                  className={cn(cardSurface, "flex items-center justify-between gap-3 px-3.5 py-3")}
                 >
                   <div className="min-w-0">
                     <p className="text-sm font-semibold tabular-nums">{dateLabel(override.date)}</p>
@@ -268,7 +269,7 @@ export default function ScheduleOpenings() {
                       className={cn(
                         'text-xs tabular-nums',
                         override.ranges.length === 0
-                          ? 'text-red-300'
+                          ? 'text-danger'
                           : 'text-[var(--primary)]',
                       )}
                     >
@@ -425,7 +426,7 @@ function DayEditor({
         </Button>
       </div>
 
-      {error && <p role="alert" className="text-xs text-red-400 mt-2">{error}</p>}
+      {error && <p role="alert" className="text-xs text-danger mt-2">{error}</p>}
 
       <Button
         type="button"
@@ -476,9 +477,9 @@ function CopyDialog({
       </p>
       {/* Substituição, não soma: é o que "copiar para" significa, e tem de
           estar dito antes do clique. */}
-      <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3.5 py-3 my-3 flex gap-2.5">
-        <AlertCircle className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
-        <p className="text-xs text-amber-200">
+      <div className="rounded-xl border border-warning/40 bg-warning/10 px-3.5 py-3 my-3 flex gap-2.5">
+        <AlertCircle className="h-4 w-4 text-warning shrink-0 mt-0.5" />
+        <p className="text-xs text-warning/90">
           Os horários dos dias escolhidos serão <strong>substituídos</strong>. Agendamento
           que já existe não é cancelado.
         </p>
@@ -520,7 +521,7 @@ function CopyDialog({
         </div>
       </fieldset>
 
-      {error && <p role="alert" className="text-xs text-red-400 mb-2">{error}</p>}
+      {error && <p role="alert" className="text-xs text-danger mb-2">{error}</p>}
 
       <div className="flex gap-2">
         <Button variant="outline" className="flex-1" onClick={onClose} disabled={busy}>
@@ -662,7 +663,7 @@ function DateOverrideDialog({
       </label>
       <Input id="override-note" value={note} maxLength={160} placeholder="Feriado" onChange={event => setNote(event.target.value)} />
 
-      {error && <p role="alert" className="text-xs text-red-400 mt-2">{error}</p>}
+      {error && <p role="alert" className="text-xs text-danger mt-2">{error}</p>}
 
       <div className="flex gap-2 mt-4">
         <Button variant="outline" className="flex-1" onClick={onClose} disabled={busy}>Cancelar</Button>

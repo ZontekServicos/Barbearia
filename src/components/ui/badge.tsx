@@ -1,16 +1,25 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
 
-export type BadgeVariant = 'default' | 'confirmed' | 'completed' | 'cancelled' | 'missed' | 'blocked' | 'warning' | 'pending'
+export type BadgeVariant = 'default' | 'confirmed' | 'completed' | 'failed' | 'blocked' | 'warning' | 'pending'
 
 const variantClasses: Record<BadgeVariant, string> = {
   default: 'bg-[var(--secondary)] text-[var(--foreground)]',
   confirmed: 'bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30',
-  completed: 'bg-green-900/40 text-green-400 border border-green-800/40',
-  cancelled: 'bg-red-900/40 text-red-400 border border-red-800/40',
-  missed: 'bg-orange-900/40 text-orange-400 border border-orange-800/40',
-  blocked: 'bg-red-900/60 text-red-300 border border-red-700/60',
-  warning: 'bg-yellow-900/40 text-yellow-400 border border-yellow-800/40',
+  completed: 'bg-success/15 text-success border border-success/30',
+  /*
+   * Um só tom para todo desfecho que não aconteceu — cancelado, recusado,
+   * expirado, não compareceu.
+   *
+   * Antes eram dois (`cancelled` em vermelho, `missed` em laranja) com a mesma
+   * função. Com três tokens semânticos no lugar de nove tons crus, os dois
+   * passaram a renderizar igual, e manter dois nomes para a mesma aparência é
+   * convite a divergirem de novo. Quem separa os casos é o rótulo, que sempre
+   * acompanha a cor.
+   */
+  failed: 'bg-danger/15 text-danger border border-danger/30',
+  blocked: 'bg-danger/25 text-danger border border-danger/45',
+  warning: 'bg-warning/15 text-warning border border-warning/30',
   // Aguardando decisão: dourado sem preenchimento, para não parecer confirmado.
   pending: 'bg-transparent text-[var(--primary)] border border-dashed border-[var(--primary)]/50',
 }
@@ -44,10 +53,10 @@ export const statusConfig: Record<AppointmentStatus, { label: string; variant: B
   AWAITING_PAYMENT: { label: 'Aguardando pagamento', variant: 'pending' },
   CONFIRMED: { label: 'Confirmado', variant: 'confirmed' },
   COMPLETED: { label: 'Concluído', variant: 'completed' },
-  CANCELLED: { label: 'Cancelado', variant: 'cancelled' },
-  NO_SHOW: { label: 'Não compareceu', variant: 'missed' },
-  REJECTED: { label: 'Recusado', variant: 'cancelled' },
-  EXPIRED: { label: 'Expirado', variant: 'cancelled' },
+  CANCELLED: { label: 'Cancelado', variant: 'failed' },
+  NO_SHOW: { label: 'Não compareceu', variant: 'failed' },
+  REJECTED: { label: 'Recusado', variant: 'failed' },
+  EXPIRED: { label: 'Expirado', variant: 'failed' },
 }
 
 export function StatusBadge({ status }: { status: AppointmentStatus }) {

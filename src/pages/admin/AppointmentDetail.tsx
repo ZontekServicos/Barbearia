@@ -109,9 +109,9 @@ export default function AppointmentDetail() {
   if (error || !appointment) {
     return (
       <div className="max-w-xl">
-        <div role="alert" className="border border-red-500/40 bg-red-500/10 rounded-2xl p-6 text-center">
-          <AlertCircle className="h-8 w-8 text-red-400 mx-auto mb-3" />
-          <p className="text-sm text-red-200 mb-4">{error ?? 'Agendamento não encontrado.'}</p>
+        <div role="alert" className="border border-danger/40 bg-danger/10 rounded-2xl p-6 text-center">
+          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-3" />
+          <p className="text-sm text-danger/90 mb-4">{error ?? 'Agendamento não encontrado.'}</p>
           <div className="flex flex-col sm:flex-row gap-2 justify-center">
             <Button variant="outline" size="sm" onClick={() => void load()}>
               <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
@@ -158,7 +158,7 @@ export default function AppointmentDetail() {
   return (
     <div className="max-w-xl">
       {toast && (
-        <div role="status" className="fixed top-4 right-4 left-4 sm:left-auto z-50 bg-[var(--card)] border border-green-500/50 text-green-400 px-4 py-3 rounded-xl text-sm shadow-xl">
+        <div role="status" className="fixed top-4 right-4 left-4 sm:left-auto z-50 bg-[var(--card)] border border-success/50 text-success px-4 py-3 rounded-xl text-sm shadow-xl">
           {toast}
         </div>
       )}
@@ -215,7 +215,7 @@ export default function AppointmentDetail() {
         <p className="text-xs font-semibold tracking-widest text-[var(--muted-foreground)] uppercase mb-3">Ações</p>
 
         {actionError && (
-          <p role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300 mb-2">
+          <p role="alert" className="rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger mb-2">
             {actionError}
           </p>
         )}
@@ -343,9 +343,9 @@ export default function AppointmentDetail() {
               ? `Este pagamento de R$ ${appointment.payment.amountFormatted} já foi confirmado.`
               : `O cliente informou ter pagado R$ ${appointment.payment.amountFormatted}.`}
           </p>
-          <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3.5 py-3 mb-4 flex gap-2.5">
-            <AlertCircle className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
-            <p className="text-xs text-amber-200">
+          <div className="rounded-xl border border-warning/40 bg-warning/10 px-3.5 py-3 mb-4 flex gap-2.5">
+            <AlertCircle className="h-4 w-4 text-warning shrink-0 mt-0.5" />
+            <p className="text-xs text-warning/90">
               Recusar <strong>não devolve</strong> o dinheiro. Se o Pix entrou, a devolução
               é feita pela barbearia por fora, falando com o cliente.
             </p>

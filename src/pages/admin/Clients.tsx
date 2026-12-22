@@ -62,8 +62,8 @@ export default function Clients() {
       </div>
 
       {blocked.length > 0 && (
-        <div className="border border-orange-500/30 bg-orange-500/8 rounded-2xl p-4 mb-6">
-          <div className="flex items-center gap-2 text-orange-400 text-sm font-medium mb-2">
+        <div className="border border-warning/30 bg-warning/10 rounded-2xl p-4 mb-6">
+          <div className="flex items-center gap-2 text-warning text-sm font-medium mb-2">
             <AlertCircle className="h-4 w-4" />
             {blocked.length} cliente{blocked.length !== 1 ? 's' : ''} bloqueado
             {blocked.length !== 1 ? 's' : ''}
@@ -76,7 +76,7 @@ export default function Clients() {
                 className="flex items-center justify-between text-sm hover:text-[var(--foreground)] transition-colors py-0.5"
               >
                 <span className="text-[var(--foreground)]">{client.fullName ?? 'Sem nome'}</span>
-                <span className="text-orange-400 text-xs">Bloqueado</span>
+                <span className="text-warning text-xs">Bloqueado</span>
               </Link>
             ))}
           </div>
@@ -100,9 +100,9 @@ export default function Clients() {
           Carregando clientes…
         </p>
       ) : error ? (
-        <div role="alert" className="border border-red-500/40 bg-red-500/10 rounded-2xl p-5 text-center">
-          <AlertCircle className="h-8 w-8 text-red-400 mx-auto mb-3" />
-          <p className="text-sm text-red-200 mb-4">{error}</p>
+        <div role="alert" className="border border-danger/40 bg-danger/10 rounded-2xl p-5 text-center">
+          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-3" />
+          <p className="text-sm text-danger/90 mb-4">{error}</p>
           <Button variant="outline" size="sm" onClick={() => void load()}>
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Tentar novamente

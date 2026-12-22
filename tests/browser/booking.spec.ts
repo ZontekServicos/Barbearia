@@ -2098,7 +2098,7 @@ test('agenda admin: AWAITING_PAYMENT se distingue e chama para a acao', async ({
   expect(await page.getByText(/a conferir/).count()).toBe(1)
   // A borda esquerda usa cor propria, diferente de confirmado.
   const classes = await page.locator('a[href*="' + APPT_ID + '"]').getAttribute('class')
-  expect(classes).toContain('border-l-amber-400')
+  expect(classes).toContain('border-l-warning')
 })
 
 for (const width of [360, 375, 390, 412, 430]) {
@@ -2179,9 +2179,9 @@ test('agenda admin: cinco estados distintos, aviso de Pix so onde ha Pix manual'
   const awaiting = await page.locator('a[href*="' + APPT_ID + '"]').getAttribute('class')
   const confirmed = await page.locator('a[href*="a-confirmed"]').getAttribute('class')
   const pending = await page.locator('a[href*="a-pending"]').getAttribute('class')
-  expect(awaiting).toContain('border-l-amber-400')
-  expect(confirmed).not.toContain('border-l-amber-400')
-  expect(pending).not.toContain('border-l-amber-400')
+  expect(awaiting).toContain('border-l-warning')
+  expect(confirmed).not.toContain('border-l-warning')
+  expect(pending).not.toContain('border-l-warning')
   expect(confirmed).toContain('border-l-[var(--primary)]')
 
   // Nenhum identificador interno de pagamento na lista.

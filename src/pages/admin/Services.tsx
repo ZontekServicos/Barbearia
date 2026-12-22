@@ -80,7 +80,7 @@ function ServiceForm({
       </div>
 
       {formError && (
-        <p role="alert" className="text-sm text-red-400">{formError}</p>
+        <p role="alert" className="text-sm text-danger">{formError}</p>
       )}
 
       <div className="flex gap-2 pt-1">
@@ -177,7 +177,7 @@ export default function Services() {
       </div>
 
       {actionError && (
-        <p role="alert" className="mb-4 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+        <p role="alert" className="mb-4 rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">
           {actionError}
         </p>
       )}
@@ -191,9 +191,9 @@ export default function Services() {
       {loading ? (
         <p role="status" className="text-sm text-[var(--muted-foreground)]">Carregando serviços…</p>
       ) : error ? (
-        <div role="alert" className="border border-red-500/40 bg-red-500/10 rounded-2xl p-5 text-center">
-          <AlertCircle className="h-8 w-8 text-red-400 mx-auto mb-3" />
-          <p className="text-sm text-red-200 mb-4">{error}</p>
+        <div role="alert" className="border border-danger/40 bg-danger/10 rounded-2xl p-5 text-center">
+          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-3" />
+          <p className="text-sm text-danger/90 mb-4">{error}</p>
           <Button variant="outline" size="sm" onClick={() => void load()}>
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Tentar novamente
@@ -256,7 +256,7 @@ export default function Services() {
                     </div>
                     <button
                       onClick={() => void handleToggleActive(service)}
-                      className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full border transition-all ${service.active ? 'border-green-500/40 bg-green-500/10 text-green-400 hover:bg-green-500/20' : 'border-[var(--border)] bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full border transition-all ${service.active ? 'border-success/40 bg-success/10 text-success hover:bg-success/20' : 'border-[var(--border)] bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
                     >
                       <Power className="h-3 w-3" />
                       {service.active ? 'Ativo' : 'Inativo'}

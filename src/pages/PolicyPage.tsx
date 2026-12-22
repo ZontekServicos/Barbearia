@@ -81,15 +81,15 @@ export default function PolicyPage() {
         {pending > 0 && (
           <div
             role="status"
-            className="mb-6 rounded-xl border border-amber-400/50 bg-amber-400/10 px-4 py-3 flex gap-2.5"
+            className="mb-6 rounded-xl border border-warning/50 bg-warning/10 px-4 py-3 flex gap-2.5"
           >
-            <AlertTriangle className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" aria-hidden="true" />
+            <AlertTriangle className="h-4 w-4 text-warning shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <p className="text-sm font-medium text-amber-200">
+              <p className="text-sm font-medium text-warning/90">
                 Texto ainda não finalizado ({pending}{' '}
                 {pending === 1 ? 'campo' : 'campos'} por preencher)
               </p>
-              <p className="text-xs text-amber-200/80 mt-1">
+              <p className="text-xs text-warning/70 mt-1">
                 Os trechos marcados dependem de dados que só a barbearia tem — identificação,
                 canal de contato e prazos. Edite <code>src/constants/policies.ts</code> antes de
                 divulgar esta página.

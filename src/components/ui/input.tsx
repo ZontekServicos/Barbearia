@@ -31,7 +31,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               'focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/30',
               'disabled:opacity-50 disabled:cursor-not-allowed disabled:text-[var(--muted-foreground)]',
               icon && 'pl-11',
-              error && 'border-red-500 focus:border-red-500 focus:ring-red-500/20',
+              error && 'border-danger focus:border-danger focus:ring-danger/20',
               className
             )}
             {...props}
@@ -40,7 +40,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-describedby={[props['aria-describedby'], error ? `${inputId}-error` : undefined].filter(Boolean).join(' ') || undefined}
           />
         </div>
-        {error && <p id={`${inputId}-error`} className="text-xs text-red-400">{error}</p>}
+        {error && <p id={`${inputId}-error`} className="text-xs text-danger">{error}</p>}
       </div>
     )
   }

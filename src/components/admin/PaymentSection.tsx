@@ -117,7 +117,7 @@ export default function PaymentSection({
     payment.status === 'PAID'
       ? 'border-[var(--primary)]/40'
       : payment.windowClosed || payment.status === 'FAILED'
-        ? 'border-amber-500/40'
+        ? 'border-warning/40'
         : 'border-[var(--primary)]/20'
 
   return (
@@ -157,7 +157,7 @@ export default function PaymentSection({
               className={cn(
                 'font-medium',
                 payment.status === 'PAID' && 'text-[var(--primary)]',
-                (payment.status === 'FAILED' || payment.windowClosed) && 'text-amber-400',
+                (payment.status === 'FAILED' || payment.windowClosed) && 'text-warning',
               )}
             >
               {payment.reviewOverdue
@@ -222,7 +222,7 @@ export default function PaymentSection({
       {error && (
         <p
           role="alert"
-          className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300 mb-3"
+          className="rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger mb-3"
         >
           {error}
         </p>
@@ -274,7 +274,7 @@ export default function PaymentSection({
         recebido sem tratamento, e o horário já voltou para a agenda.
       */}
       {payment.reviewOverdue && (
-        <p className="flex items-start gap-2 rounded-lg border border-amber-500/50 bg-amber-500/15 px-3 py-2 text-sm text-amber-100">
+        <p className="flex items-start gap-2 rounded-lg border border-warning/50 bg-warning/15 px-3 py-2 text-sm text-warning/95">
           <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
           <span>
             O cliente informou o Pix e o prazo de conferência venceu sem decisão.
@@ -285,7 +285,7 @@ export default function PaymentSection({
       )}
 
       {!payment.reviewOverdue && payment.status === 'PENDING' && payment.windowClosed && (
-        <p className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
+        <p className="flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-sm text-warning/90">
           <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
           <span>
             O prazo venceu e o horário voltou a ficar disponível. Se o Pix foi

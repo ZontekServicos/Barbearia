@@ -36,13 +36,21 @@ function todayISO() {
 function statusColor(status: AppointmentStatus) {
   switch (status) {
     case 'CONFIRMED': return 'border-l-[var(--primary)]'
-    // Âmbar, e só aqui: aguardando pagamento é o estado que depende de uma ação
-    // da barbearia, e confundi-lo com confirmado significa alguém não conferir
-    // o extrato — ou pior, achar que já conferiu.
-    case 'AWAITING_PAYMENT': return 'border-l-amber-400'
-    case 'COMPLETED': return 'border-l-green-500'
-    case 'CANCELLED': return 'border-l-red-500'
-    case 'NO_SHOW': return 'border-l-orange-500'
+    /*
+     * `warning` é exclusivo deste estado na tarja: aguardando pagamento é o
+     * único que depende de uma ação da barbearia, e confundi-lo com confirmado
+     * significa alguém não conferir o extrato, ou achar que já conferiu.
+     */
+    case 'AWAITING_PAYMENT': return 'border-l-warning'
+    case 'COMPLETED': return 'border-l-success'
+    /*
+     * Cancelado e não compareceu dividem a tarja de propósito: os dois são
+     * desfecho que não aconteceu, e o cartão mostra o `StatusBadge` com o
+     * rótulo logo ao lado. Separá-los exigiria um quarto tom de estado, que
+     * disputaria leitura com o dourado da marca.
+     */
+    case 'CANCELLED':
+    case 'NO_SHOW': return 'border-l-danger'
     default: return 'border-l-[var(--border)]'
   }
 }
@@ -213,9 +221,9 @@ export default function Agenda() {
         {state.kind === 'loading' ? (
           <p role="status" className="text-sm text-[var(--muted-foreground)] py-6">Carregando agenda…</p>
         ) : state.kind === 'error' ? (
-          <div role="alert" className="border border-red-500/40 bg-red-500/10 rounded-2xl p-5 text-center">
-            <AlertCircle className="h-8 w-8 text-red-400 mx-auto mb-3" />
-            <p className="text-sm text-red-200 mb-4">{state.message}</p>
+          <div role="alert" className="border border-danger/40 bg-danger/10 rounded-2xl p-5 text-center">
+            <AlertCircle className="h-8 w-8 text-danger mx-auto mb-3" />
+            <p className="text-sm text-danger/90 mb-4">{state.message}</p>
             <Button variant="outline" size="sm" onClick={refresh}>
               <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
               Tentar novamente
@@ -264,7 +272,7 @@ export default function Agenda() {
                   item inteiro já é o link para a tela onde se faz.
                 */}
                 {appointment.payment?.canConfirmManually && (
-                  <p className="w-full text-xs font-medium text-amber-400 flex items-center gap-1.5">
+                  <p className="w-full text-xs font-medium text-warning flex items-center gap-1.5">
                     <Wallet className="h-3.5 w-3.5 shrink-0" />
                     {appointment.payment.reportedAt
                       ? `Cliente informou o Pix de R$ ${appointment.payment.amountFormatted} — conferir`
@@ -273,13 +281,13 @@ export default function Agenda() {
                 )}
                 {/* Declarado e sem decisão no prazo: não pode passar batido. */}
                 {appointment.payment?.reviewOverdue && (
-                  <p className="w-full text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+                  <p className="w-full text-xs font-semibold text-warning flex items-center gap-1.5">
                     <Wallet className="h-3.5 w-3.5 shrink-0" />
                     Pix informado sem conferência — verificar extrato
                   </p>
                 )}
                 {appointment.payment?.windowClosed && appointment.payment.status === 'PENDING' && (
-                  <p className="w-full text-xs font-medium text-amber-400/80">
+                  <p className="w-full text-xs font-medium text-warning/80">
                     Prazo de pagamento vencido
                   </p>
                 )}

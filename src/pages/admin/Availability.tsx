@@ -5,6 +5,7 @@ import {
   RefreshCw, Unlock, X,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { cardSurface } from '@/components/ui/card'
 import ScheduleOpenings from '@/components/admin/ScheduleOpenings'
 import { Input } from '@/components/ui/input'
 import { Modal } from '@/components/ui/Modal'
@@ -70,13 +71,13 @@ const LOOK: Record<string, { label: string; chip: string; cell: string }> = {
   },
   APPOINTMENT: {
     label: 'Agendado',
-    chip: 'bg-amber-400/15 border-amber-400/50 text-amber-300',
-    cell: 'border-amber-400/45 bg-amber-400/10 text-amber-200 hover:border-amber-400/70',
+    chip: 'bg-warning/15 border-warning/50 text-warning',
+    cell: 'border-warning/45 bg-warning/10 text-warning/90 hover:border-warning/70',
   },
   BLOCK: {
     label: 'Bloqueado',
-    chip: 'bg-red-500/15 border-red-500/50 text-red-300',
-    cell: 'border-red-500/45 bg-red-500/10 text-red-200 hover:border-red-500/70',
+    chip: 'bg-danger/15 border-danger/50 text-danger',
+    cell: 'border-danger/45 bg-danger/10 text-danger/90 hover:border-danger/70',
   },
   OUTSIDE_HOURS: {
     label: 'Fora do expediente',
@@ -242,8 +243,8 @@ export default function Availability() {
       </div>
 
       {state.kind === 'error' ? (
-        <div role="alert" className="rounded-2xl border border-red-500/40 bg-red-500/10 p-5 text-center">
-          <AlertCircle className="h-8 w-8 text-red-400 mx-auto mb-2" />
+        <div role="alert" className="rounded-2xl border border-danger/40 bg-danger/10 p-5 text-center">
+          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-2" />
           <p className="text-sm text-[var(--foreground)] mb-3">{state.message}</p>
           <Button variant="outline" size="sm" onClick={reload}>Tentar novamente</Button>
         </div>
@@ -310,7 +311,7 @@ export default function Availability() {
             ) : (
               <ul className="space-y-2">
                 {ready!.blocks.map(block => (
-                  <li key={block.id} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-3">
+                  <li key={block.id} className={cn(cardSurface, "flex items-center justify-between gap-3 px-3.5 py-3")}>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold tabular-nums">
                         {block.startsAtClock}–{block.endsAtClock}
@@ -367,7 +368,7 @@ function ReleaseButton({ id, onDone }: { id: string; onDone: () => void }) {
       >
         <Unlock className="h-3.5 w-3.5 mr-1.5" /> Liberar
       </Button>
-      {error ? <p role="alert" className="text-[11px] text-red-400 mt-1">{error}</p> : null}
+      {error ? <p role="alert" className="text-[11px] text-danger mt-1">{error}</p> : null}
     </div>
   )
 }
@@ -438,7 +439,7 @@ function SlotActions({
             Motivo
           </label>
           <Input id="slot-reason" value={reason} onChange={event => setReason(event.target.value)} maxLength={160} placeholder="Consulta médica" autoFocus />
-          {error ? <p role="alert" className="text-xs text-red-400 mt-2">{error}</p> : null}
+          {error ? <p role="alert" className="text-xs text-danger mt-2">{error}</p> : null}
           <Button type="submit" className="w-full mt-4" disabled={busy}>
             <Lock className="h-4 w-4 mr-1.5" /> {busy ? 'Bloqueando…' : 'Bloquear horário'}
           </Button>
@@ -451,7 +452,7 @@ function SlotActions({
           <p className="text-sm text-[var(--muted-foreground)] mb-4">
             Liberar desfaz o bloqueio inteiro, que pode cobrir mais horários que este.
           </p>
-          {error ? <p role="alert" className="text-xs text-red-400 mb-2">{error}</p> : null}
+          {error ? <p role="alert" className="text-xs text-danger mb-2">{error}</p> : null}
           <Button className="w-full" disabled={busy} onClick={() => void run(() => deleteBlock(slot.blockId!))}>
             <Unlock className="h-4 w-4 mr-1.5" /> {busy ? 'Liberando…' : 'Liberar horário'}
           </Button>
@@ -528,7 +529,7 @@ function RangeDialog({ date, onClose, onDone }: { date: string; onClose: () => v
         </div>
         <label htmlFor="range-reason" className="block text-xs font-semibold tracking-widest uppercase text-[var(--muted-foreground)] mb-1.5">Motivo</label>
         <Input id="range-reason" value={reason} onChange={event => setReason(event.target.value)} maxLength={160} placeholder="Entrega de material" />
-        {error ? <p role="alert" className="text-xs text-red-400 mt-2">{error}</p> : null}
+        {error ? <p role="alert" className="text-xs text-danger mt-2">{error}</p> : null}
         <div className="flex gap-2 mt-4">
           <Button type="button" variant="outline" className="flex-1" onClick={onClose}>Cancelar</Button>
           <Button type="submit" className="flex-1" disabled={busy}>{busy ? 'Bloqueando…' : 'Bloquear'}</Button>
@@ -549,9 +550,9 @@ function WholeDayDialog({ date, onClose, onDone }: { date: string; onClose: () =
       <p className="text-sm text-[var(--muted-foreground)] mb-4">
         {dayLabel(date)} fica sem horário para agendar.
       </p>
-      <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-3.5 py-3 mb-4 flex gap-2.5">
-        <Clock className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
-        <p className="text-xs text-amber-200">
+      <div className="rounded-xl border border-warning/40 bg-warning/10 px-3.5 py-3 mb-4 flex gap-2.5">
+        <Clock className="h-4 w-4 text-warning shrink-0 mt-0.5" />
+        <p className="text-xs text-warning/90">
           Agendamento já marcado continua valendo. Bloquear o dia não avisa ninguém —
           para desmarcar, cancele cada agendamento.
         </p>
@@ -574,7 +575,7 @@ function WholeDayDialog({ date, onClose, onDone }: { date: string; onClose: () =
       >
         <label htmlFor="day-reason" className="block text-xs font-semibold tracking-widest uppercase text-[var(--muted-foreground)] mb-1.5">Motivo</label>
         <Input id="day-reason" value={reason} onChange={event => setReason(event.target.value)} maxLength={160} placeholder="Feriado" autoFocus />
-        {error ? <p role="alert" className="text-xs text-red-400 mt-2">{error}</p> : null}
+        {error ? <p role="alert" className="text-xs text-danger mt-2">{error}</p> : null}
         <div className="flex gap-2 mt-4">
           <Button type="button" variant="outline" className="flex-1" onClick={onClose}>Cancelar</Button>
           <Button type="submit" className="flex-1" disabled={busy}>{busy ? 'Bloqueando…' : 'Bloquear o dia'}</Button>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { CalendarClock, Info } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
 
 /**
  * Configurações.
@@ -49,7 +50,7 @@ export default function Settings() {
         real está declarado aqui.
       */}
       <section>
-        <div className="flex items-start gap-2 border border-[var(--border)] bg-[var(--card)] rounded-2xl p-4">
+        <Card className="flex items-start gap-2 rounded-2xl p-4">
           <Info className="h-4 w-4 text-[var(--primary)] shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-medium">Ainda não configurável por aqui</p>
@@ -59,7 +60,7 @@ export default function Settings() {
               pontuais de agenda são feitos na própria disponibilidade.
             </p>
           </div>
-        </div>
+        </Card>
       </section>
     </div>
   )

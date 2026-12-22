@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge, StatusBadge } from '@/components/ui/badge'
+import { Card } from '@/components/ui/card'
 import { ApiError } from '@/services/api'
 import { getUser, resetUserPassword, updateUserStatus } from '@/services/admin'
 import { getCustomerDossier, type CustomerSummary } from '@/services/admin-booking'
@@ -120,9 +121,9 @@ function ClientProfileContent() {
   if (error || !client || !summary) {
     return (
       <div className="max-w-2xl">
-        <div role="alert" className="border border-red-500/40 bg-red-500/10 rounded-2xl p-6 text-center">
-          <AlertCircle className="h-8 w-8 text-red-400 mx-auto mb-3" />
-          <p className="text-sm text-red-200 mb-4">{error ?? 'Cliente não encontrado.'}</p>
+        <div role="alert" className="border border-danger/40 bg-danger/10 rounded-2xl p-6 text-center">
+          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-3" />
+          <p className="text-sm text-danger/90 mb-4">{error ?? 'Cliente não encontrado.'}</p>
           <div className="flex flex-col sm:flex-row gap-2 justify-center">
             <Button variant="outline" size="sm" onClick={() => void load()}>
               <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
@@ -140,9 +141,9 @@ function ClientProfileContent() {
 
   const stats = [
     { label: 'Total', value: summary.totalAppointments, icon: Scissors, color: 'text-[var(--primary)]' },
-    { label: 'Concluídos', value: summary.completed, icon: Star, color: 'text-green-400' },
-    { label: 'Cancelamentos', value: summary.cancelled, icon: XCircle, color: 'text-orange-400' },
-    { label: 'Faltas', value: summary.noShow, icon: AlertTriangle, color: 'text-red-400' },
+    { label: 'Concluídos', value: summary.completed, icon: Star, color: 'text-success' },
+    { label: 'Cancelamentos', value: summary.cancelled, icon: XCircle, color: 'text-warning' },
+    { label: 'Faltas', value: summary.noShow, icon: AlertTriangle, color: 'text-danger' },
   ]
 
   return (
@@ -183,22 +184,22 @@ function ClientProfileContent() {
 
       {/* Alertas */}
       {(hasWarnings || blocked) && (
-        <div className="border border-orange-500/30 bg-orange-500/8 rounded-xl p-4 mb-6 space-y-1.5">
-          <p className="text-xs font-semibold text-orange-400 uppercase tracking-widest mb-2">Alertas</p>
+        <div className="border border-warning/30 bg-warning/10 rounded-xl p-4 mb-6 space-y-1.5">
+          <p className="text-xs font-semibold text-warning uppercase tracking-widest mb-2">Alertas</p>
           {blocked && (
-            <div className="flex items-center gap-2 text-sm text-red-400">
+            <div className="flex items-center gap-2 text-sm text-danger">
               <Ban className="h-3.5 w-3.5" />
               Cliente bloqueado — não pode fazer novos agendamentos
             </div>
           )}
           {summary.noShow >= 2 && (
-            <div className="flex items-center gap-2 text-sm text-orange-400">
+            <div className="flex items-center gap-2 text-sm text-warning">
               <AlertTriangle className="h-3.5 w-3.5" />
               {summary.noShow} faltas registradas
             </div>
           )}
           {summary.cancelled >= 2 && (
-            <div className="flex items-center gap-2 text-sm text-yellow-400">
+            <div className="flex items-center gap-2 text-sm text-warning">
               <XCircle className="h-3.5 w-3.5" />
               {summary.cancelled} cancelamentos
             </div>
@@ -209,18 +210,18 @@ function ClientProfileContent() {
       {/* Números reais */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         {stats.map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="border border-[var(--border)] bg-[var(--card)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-xl p-4 text-center">
+          <Card key={label} className="p-4 text-center">
             <div className={`text-2xl font-bold ${color} mb-1`}>{value}</div>
             <div className="flex items-center justify-center gap-1.5">
               <Icon className={`h-3 w-3 ${color}`} />
               <p className="text-xs text-[var(--muted-foreground)]">{label}</p>
             </div>
-          </div>
+          </Card>
         ))}
       </div>
 
       {actionError && (
-        <p role="alert" className="mb-4 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+        <p role="alert" className="mb-4 rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">
           {actionError}
         </p>
       )}

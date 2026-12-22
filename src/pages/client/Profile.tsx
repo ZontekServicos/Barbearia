@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom"
 import { Phone, Scissors, Star, AlertTriangle, LogOut, Lock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Card } from "@/components/ui/card"
 import { useAuth } from "@/context/AuthContext"
 import { listMyAppointments } from "@/services/booking"
 import { changePassword } from "@/services/auth"
@@ -102,7 +103,7 @@ export default function Profile() {
         {editingName ? (
           <form onSubmit={saveName} className="space-y-3">
             <Input label="Nome completo" value={editedName} onChange={event => setEditedName(event.target.value)} maxLength={120} required autoComplete="name" />
-            {nameError && <p role="alert" className="text-sm text-red-300">{nameError}</p>}
+            {nameError && <p role="alert" className="text-sm text-danger">{nameError}</p>}
             <div className="flex gap-2">
               <Button type="submit" className="h-11" disabled={savingName || editedName.trim().length < 2}>{savingName ? "Salvando..." : "Salvar nome"}</Button>
               <Button type="button" variant="outline" className="h-11" disabled={savingName} onClick={() => setEditingName(false)}>Cancelar</Button>
@@ -124,25 +125,22 @@ export default function Profile() {
             label: "Concluídos",
             value: stats?.completed ?? "—",
             icon: Star,
-            color: "text-green-400",
+            color: "text-success",
           },
           {
             label: "Cancelamentos",
             value: stats?.cancelled ?? "—",
             icon: AlertTriangle,
-            color: "text-orange-400",
+            color: "text-warning",
           },
           {
             label: "Faltas",
             value: stats?.missed ?? "—",
             icon: AlertTriangle,
-            color: "text-red-400",
+            color: "text-danger",
           },
         ].map(({ label, value, icon: Icon, color }) => (
-          <div
-            key={label}
-            className="border border-[var(--border)] bg-[var(--card)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-xl p-4"
-          >
+          <Card key={label} className="p-4">
             <div className={`text-2xl font-bold ${color} mb-1`}>{value}</div>
             <div className="flex items-center gap-1.5">
               <Icon className={`h-3.5 w-3.5 ${color}`} />
@@ -150,7 +148,7 @@ export default function Profile() {
                 {label}
               </span>
             </div>
-          </div>
+          </Card>
         ))}
       </div>
 
@@ -256,7 +254,7 @@ function ChangePasswordSection() {
       </div>
 
       {error && (
-        <p role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300">
+        <p role="alert" className="rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">
           {error}
         </p>
       )}

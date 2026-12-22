@@ -161,7 +161,7 @@ export default function AdminUsers() {
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-400 mb-4">
+        <p role="alert" className="text-sm text-danger mb-4">
           {error}
         </p>
       )}

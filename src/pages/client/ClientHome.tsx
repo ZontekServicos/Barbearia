@@ -4,6 +4,8 @@ import { Link } from "react-router-dom"
 import { CalendarPlus, Clock, Scissors, AlertCircle, RefreshCw } from "lucide-react"
 import { StatusBadge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { cardSurface } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 import { Logo } from "@/components/Logo"
 import { ApiError } from "@/services/api"
 import {
@@ -77,9 +79,9 @@ export default function ClientHome() {
       </Link>
 
       {error && (
-        <div role="alert" className="border border-red-500/40 bg-red-500/10 rounded-2xl p-5 text-center mb-6">
-          <AlertCircle className="h-8 w-8 text-red-400 mx-auto mb-3" />
-          <p className="text-sm text-red-200 mb-4">{error}</p>
+        <div role="alert" className="border border-danger/40 bg-danger/10 rounded-2xl p-5 text-center mb-6">
+          <AlertCircle className="h-8 w-8 text-danger mx-auto mb-3" />
+          <p className="text-sm text-danger/90 mb-4">{error}</p>
           <Button variant="outline" size="sm" onClick={() => void load()}>
             <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
             Tentar novamente
@@ -152,7 +154,7 @@ export default function ClientHome() {
               <Link
                 key={service.id}
                 to="/client/schedule"
-                className="border border-[var(--border)] bg-[var(--card)] shadow-[0_4px_14px_rgba(0,0,0,0.35)] rounded-xl p-3 hover:border-[var(--primary)]/40 transition-all"
+                className={cn(cardSurface, "p-3 hover:border-[var(--primary)]/40 transition-all")}
               >
                 <div className="w-8 h-8 rounded-lg bg-[var(--secondary)] flex items-center justify-center mb-2">
                   <Scissors className="h-4 w-4 text-[var(--primary)]" />

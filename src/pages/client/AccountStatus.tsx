@@ -113,7 +113,7 @@ export function PendingApproval() {
       )}
 
       {error && (
-        <p role="alert" className="text-sm text-red-400 mb-3">
+        <p role="alert" className="text-sm text-danger mb-3">
           {error}
         </p>
       )}

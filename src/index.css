@@ -1,14 +1,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
 @import 'tailwindcss';
 
+/*
+ * Tokens expostos ao Tailwind.
+ *
+ * As três cores semânticas entram aqui, e não só em `:root`, porque registrá-las
+ * no `@theme` gera as utilidades (`text-danger`, `bg-warning/10`,
+ * `border-success/40`) com modificador de opacidade. É isso que permite ao
+ * código escrever intenção em vez de tom — antes havia 49 classes cruas do
+ * Tailwind (`red-500`, `amber-400`, `orange-900`…) espalhadas por 20 arquivos,
+ * e trocar a paleta exigia caçar todas.
+ *
+ * Nenhuma delas é o dourado da marca, de propósito: cor de estado e cor de
+ * acento precisam ser distinguíveis, senão "atenção" vira decoração.
+ */
 @theme {
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Playfair Display', Georgia, serif;
+
+  --color-success: #2E7D32;
+  --color-warning: #F9A825;
+  --color-danger: #C62828;
 }
 
 @layer base {
   :root {
     color-scheme: dark;
+
     /* ERICKCORTTES BARBEARIA — official brand palette */
     --background: #0D0D0D; /* Preto profundo */
     --foreground: #F5EBD2; /* Creme */
@@ -40,13 +58,22 @@
 
     --radius: 0.5rem;
 
-    /* Additional custom properties for semantic colors */
-    --success: #2E7D32;
+    /*
+     * Espelho das cores semânticas do `@theme`, para quem precisa de
+     * `var(--danger)` em CSS puro ou em valor arbitrário. Mesmos valores:
+     * mudar um exige mudar o outro.
+     */
+    --success: var(--color-success);
     --success-foreground: #FFFFFF;
-    --destructive: #C62828;
-    --destructive-foreground: #FFFFFF;
-    --warning: #F9A825;
+    --warning: var(--color-warning);
     --warning-foreground: #0D0D0D;
+    --danger: var(--color-danger);
+    --danger-foreground: #FFFFFF;
+
+    /* Nome herdado de `destructive`, mantido porque `button.tsx` expõe a
+       variante com esse nome e há código consumindo a variável. */
+    --destructive: var(--color-danger);
+    --destructive-foreground: #FFFFFF;
   }
 
   * {
