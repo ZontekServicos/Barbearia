@@ -39,43 +39,48 @@
    * problema que os tokens semânticos resolveram, com o olho treinando a
    * ignorar vermelho porque ele está em todo canto enfeitando.
    *
-   * Mais escuro e menos alaranjado que o erro, para os dois conviverem na
-   * mesma tela sem se confundirem.
+   * É o vermelho medido no respingo da logo (#B11C16 na mediana). Mais escuro
+   * e menos alaranjado que o erro, para os dois conviverem sem se confundirem.
    */
-  --color-blood: #B3121B;
+  --color-blood: #BC2017;
 }
 
 @layer base {
   :root {
     color-scheme: dark;
 
-    /* ITALO CORTES — Street/Luxury: ouro metálico e respingo sobre preto denso. */
-    --background: #0A0908; /* Rich black, levemente quente */
-    --foreground: #F4F1EA; /* Branco de papel, sem o amarelo do creme antigo */
+    /* ITALO CORTES — Street/Luxury.
+       Valores amostrados da própria logo (public/brand/logo-italo-cortes.jpg):
+       o preto do canvas é #010101 e ocupa 47% da arte; o ouro da coroa vai de
+       #97691E na sombra a #F1CD83 no brilho, com mediana #C39641; o vermelho
+       do respingo fica em #B11C16; o branco do contorno das letras é quente
+       (#EDE6DC), e não puro — é por isso que `--foreground` não é #FFFFFF. */
+    --background: #050505; /* Quase o preto do canvas da logo */
+    --foreground: #F4F1EA; /* Branco quente do contorno das letras (#EDE6DC–#F9F5EC) */
 
-    --card: #16150F; /* Carvão */
+    --card: #121110; /* Carvão */
     --card-foreground: #F4F1EA;
 
     /* Par opaco do vidro bronze da landing, para telas sem foto atrás
        (fluxo de agendamento). */
-    --surface-bronze: #1C1810;
+    --surface-bronze: #191511;
 
-    --primary: #E3B23C; /* Ouro metálico */
-    --primary-light: #F7D070; /* Brilho — hover */
-    --primary-dark: #9E7520; /* Bronze — active */
-    --primary-foreground: #0A0908;
+    --primary: #E0B04A; /* Ouro da coroa */
+    --primary-light: #F1CD83; /* Brilho da coroa, medido — hover */
+    --primary-dark: #97691E; /* Sombra da coroa, medida — active */
+    --primary-foreground: #050505;
 
-    --secondary: #1E1C14;
+    --secondary: #1A1814;
     --secondary-foreground: #F4F1EA;
 
-    --muted: #1E1C14;
+    --muted: #1A1814;
     --muted-foreground: #918B7E; /* Cinza quente */
 
-    --accent: #E3B23C;
-    --accent-foreground: #0A0908;
+    --accent: #E0B04A;
+    --accent-foreground: #050505;
 
     --border: #44391F; /* Bronze fosco, visivelmente mais quente que cinza */
-    --ring: #E3B23C;
+    --ring: #E0B04A;
     --input-border: color-mix(in srgb, var(--primary) 60%, var(--background));
 
     /* Halo dourado do hover dos cartões da vitrine. Era um rgba fixo com o
@@ -132,7 +137,7 @@
 
   body {
     background-color: var(--background);
-    background-image: radial-gradient(circle at 1px 1px, rgba(227, 178, 60, 0.05) 1px, transparent 0);
+    background-image: radial-gradient(circle at 1px 1px, rgba(224, 176, 74, 0.05) 1px, transparent 0);
     background-size: 24px 24px;
     color: var(--foreground);
     font-family: var(--font-sans);
