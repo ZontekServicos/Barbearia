@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 /*
@@ -16,11 +16,33 @@
  */
 @theme {
   --font-sans: 'Inter', sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
+
+  /*
+   * Anton no lugar de Playfair Display. A serifada dava ao app um ar de hotel
+   * clássico, que é o oposto da identidade Street/Luxury: aqui o ouro carrega
+   * o luxo e a tipografia carrega a rua. Anton também é condensada — ocupa
+   * menos largura que a Playfair no mesmo corpo, o que protege os títulos nas
+   * telas de 360px.
+   *
+   * Tem um peso só. `font-bold` e `font-semibold` nos títulos passam a não
+   * surtir efeito; é esperado, não é bug.
+   */
+  --font-display: 'Anton', 'Arial Narrow', sans-serif;
 
   --color-success: #2ED389;
   --color-warning: #FF8C42;
   --color-error: #E8392F;
+
+  /*
+   * Vermelho DE MARCA — o respingo de graffiti. Deliberadamente separado de
+   * `--color-error`: se a decoração usasse o token de erro, voltaríamos ao
+   * problema que os tokens semânticos resolveram, com o olho treinando a
+   * ignorar vermelho porque ele está em todo canto enfeitando.
+   *
+   * Mais escuro e menos alaranjado que o erro, para os dois conviverem na
+   * mesma tela sem se confundirem.
+   */
+  --color-blood: #B3121B;
 }
 
 @layer base {
@@ -56,6 +78,10 @@
     --ring: #E3B23C;
     --input-border: color-mix(in srgb, var(--primary) 60%, var(--background));
 
+    /* Halo dourado do hover dos cartões da vitrine. Era um rgba fixo com o
+       dourado antigo, que sobreviveu à troca de paleta sem ninguém notar. */
+    --primary-glow: color-mix(in srgb, var(--primary) 18%, transparent);
+
     --radius: 0.5rem;
 
     /*
@@ -69,6 +95,9 @@
     --warning-foreground: #1A0C02;
     --error: var(--color-error);
     --error-foreground: #FFFFFF;
+
+    /* Respingo. Não é estado: ver a nota em `@theme`. */
+    --blood: var(--color-blood);
   }
 
   * {

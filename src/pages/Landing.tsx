@@ -6,7 +6,10 @@ import {
   ShieldCheck, CalendarDays, CalendarCheck
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { cardSurfaceFlat, glassSurface } from '@/components/ui/card'
 import { Logo } from '@/components/Logo'
+import { Splatter } from '@/components/Splatter'
 import { POLICIES, POLICY_ORDER } from '@/constants/policies'
 import { useEffect, useState } from 'react'
 import {
@@ -22,16 +25,17 @@ const WEEKDAY_NAMES = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sext
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0]
 
 /**
- * ATENÇÃO: ainda é o perfil da marca antiga.
+ * Perfil do Instagram da barbearia.
  *
- * A troca para Italo Cortes não veio acompanhada do novo @, e inventar um
- * mandaria o cliente para uma conta que pode nem existir. Ficou aqui, em um
- * lugar só, para a correção ser uma linha — e para não passar despercebido:
- * hoje a página pública anuncia "Italo Cortes" e linka um perfil "erickcorttes".
+ * `null` de propósito: o @ da marca nova ainda não foi confirmado. Até aqui a
+ * página anunciava "Italo Cortes" e linkava "@erickcorttes" — o perfil da marca
+ * anterior —, então o visitante que clicasse saía para a conta errada. Entre
+ * mostrar um link errado e não mostrar link, não mostrar é o menor dano.
  *
- * Trocando o valor abaixo, o link e o texto exibido mudam juntos.
+ * Basta pôr o @ aqui (sem a arroba) para a linha reaparecer na seção de
+ * contato, com link e texto já corretos. Nenhuma outra edição é necessária.
  */
-const INSTAGRAM_HANDLE = 'erickcorttes'
+const INSTAGRAM_HANDLE: string | null = null
 
 export default function Landing() {
   const whatsapp = useBarbershopWhatsapp()
@@ -88,24 +92,41 @@ export default function Landing() {
       <main className="[&>section:not(:first-child)]:bg-[var(--background)]/40">
       {/* Hero */}
       <section className="relative overflow-hidden pt-28 sm:pt-36 pb-14 sm:pb-24 px-6">
+        <Splatter variant="a" className="absolute -top-8 -left-12 w-60 h-60 sm:w-80 sm:h-80 rotate-[18deg] text-[var(--blood)]/55" />
+        <Splatter variant="b" className="absolute -bottom-12 -right-14 w-52 h-52 sm:w-72 sm:h-72 -rotate-[24deg] text-[var(--blood)]/45" />
 
-        {/* No z-index here: a stacking context would isolate the logo's blend mode from the photo behind it. */}
-        <div className="max-w-4xl mx-auto text-center relative">
+        <div className="max-w-4xl mx-auto text-center relative z-10">
 
-          {/* Main brand logo — the JPEG's black canvas is knocked out by screen blending,
-              with the circular crop as a fallback if blend modes are unavailable. */}
+          {/*
+            O nome é texto, não imagem.
+
+            Até aqui o herói carregava `/brand/logo-principal.jpg`: 259 KB com
+            "ERICKCORTTES BARBEARIA" cravado nos pixels. Além de anunciar a marca
+            errada, o nome do negócio ficava invisível para busca e leitor de tela
+            — o `alt` dizia uma coisa e a imagem mostrava outra.
+
+            O emblema continua sendo o arquivo (não tem texto, serve às duas
+            marcas); o nome virou um <h1> na display nova.
+          */}
           <img
-            src="/brand/logo-principal.jpg"
-            alt="Italo Cortes Barbearia"
-            width="1024"
-            height="1536"
+            src="/brand/app-icon.png"
+            alt=""
+            width="256"
+            height="256"
             fetchPriority="high"
-            className="w-44 h-44 sm:w-56 sm:h-56 rounded-full object-cover object-[center_45%] mx-auto mb-6 mix-blend-screen"
+            className="w-24 h-24 sm:w-32 sm:h-32 object-contain mx-auto mb-5"
           />
 
-          <h1 className="font-sans font-normal text-[var(--foreground)] text-base md:text-lg max-w-md mx-auto mb-7">
-            Agende seu horário pelo celular de forma rápida e sem complicação.
+          <h1 className="font-display uppercase leading-[0.88] tracking-tight text-[var(--primary)] text-5xl sm:text-7xl">
+            Italo Cortes
           </h1>
+          <p className="mt-3 text-[10px] sm:text-xs tracking-[0.45em] uppercase text-[var(--primary)]/70">
+            Barbearia
+          </p>
+
+          <p className="font-sans text-[var(--foreground)] text-base md:text-lg max-w-md mx-auto mt-7 mb-7">
+            Agende seu horário pelo celular de forma rápida e sem complicação.
+          </p>
           <Button asChild size="lg" className="w-full sm:w-auto text-base h-12 px-8">
             <Link to="/agendar">Agendar horário <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </Button>
@@ -118,10 +139,11 @@ export default function Landing() {
       </div>
 
       {/* Services */}
-      <section id="servicos" className="py-20 px-6 scroll-mt-24">
-        <div className="max-w-5xl mx-auto">
+      <section id="servicos" className="relative overflow-hidden py-20 px-6 scroll-mt-24">
+        <Splatter variant="c" className="absolute top-10 -right-16 w-52 h-52 rotate-[8deg] text-[var(--blood)]/40" />
+        <div className="relative z-10 max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-sans text-[var(--primary)] text-sm font-medium tracking-widest uppercase">Serviços</h2>
+            <h2 className="font-display text-[var(--primary)] text-xl tracking-[0.28em] uppercase">Serviços</h2>
           </div>
 
           {services === null ? (
@@ -137,7 +159,12 @@ export default function Landing() {
             {services.map((service) => (
               <div
                 key={service.id}
-                className="group relative border border-[var(--primary)]/25 bg-[rgba(38,31,18,0.5)] backdrop-blur-md shadow-[0_4px_18px_rgba(0,0,0,0.45)] rounded-2xl p-6 transition-all hover:-translate-y-1 hover:bg-[rgba(52,42,24,0.6)] hover:border-[var(--primary)]/55 hover:shadow-[0_12px_32px_rgba(201,169,98,0.15)]"
+                className={cn(
+                  glassSurface,
+                  /* O brilho do hover estava preso no dourado antigo (201,169,98).
+                     Agora sai de `--primary-glow` e sobrevive à próxima troca de paleta. */
+                  'group relative p-6 transition-all hover:-translate-y-1 hover:bg-[rgba(52,42,24,0.6)] hover:border-[var(--primary)]/55 hover:shadow-[0_12px_32px_var(--primary-glow)]'
+                )}
               >
                 <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[var(--primary)]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
@@ -186,17 +213,18 @@ export default function Landing() {
       </div>
 
       {/* How it works */}
-      <section id="como-funciona" className="py-12 sm:py-16 px-6">
-        <div className="max-w-4xl mx-auto">
+      <section id="como-funciona" className="relative overflow-hidden py-12 sm:py-16 px-6">
+        <Splatter variant="b" className="absolute -bottom-14 -left-16 w-56 h-56 -rotate-[12deg] text-[var(--blood)]/40" />
+        <div className="relative z-10 max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-sans text-[var(--primary)] text-sm font-medium tracking-widest uppercase">Como funciona</h2>
+            <h2 className="font-display text-[var(--primary)] text-xl tracking-[0.28em] uppercase">Como funciona</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
               { icon: Scissors, step: '1', title: 'Escolha o serviço', text: 'Selecione o corte, barba ou combo que você precisa.' },
-              { icon: CalendarDays, step: '2', title: 'Selecione o horário', text: 'Escolha um dia e horário na agenda de exemplo.' },
-              { icon: CalendarCheck, step: '3', title: 'Confirme', text: 'Revise os detalhes e conclua a simulação.' },
+              { icon: CalendarDays, step: '2', title: 'Selecione o horário', text: 'Veja os horários livres na agenda e escolha o seu.' },
+              { icon: CalendarCheck, step: '3', title: 'Confirme', text: 'Revise os detalhes e confirme o agendamento.' },
             ].map(({ icon: Icon, step, title, text }) => (
               <div key={step} className="relative pl-16 sm:pl-0 sm:text-center">
                 <div className="w-14 h-14 rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 flex items-center justify-center absolute left-0 top-0 sm:relative sm:mx-auto sm:mb-4">
@@ -223,7 +251,7 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
           {/* Hours */}
           <div>
-            <h2 className="font-sans text-[var(--primary)] text-sm font-medium tracking-widest uppercase mb-6">Horários</h2>
+            <h2 className="font-display text-[var(--primary)] text-xl tracking-[0.28em] uppercase mb-6">Horários</h2>
             {week === null ? (
               <p role="status" className="text-sm text-[var(--muted-foreground)]">
                 Carregando horários…
@@ -262,7 +290,7 @@ export default function Landing() {
 
           {/* Info */}
           <div>
-            <h2 className="font-sans text-[var(--primary)] text-sm font-medium tracking-widest uppercase mb-6">Localização</h2>
+            <h2 className="font-display text-[var(--primary)] text-xl tracking-[0.28em] uppercase mb-6">Localização</h2>
 
             <div className="space-y-4">
               <div className="flex items-start gap-3">
@@ -290,18 +318,20 @@ export default function Landing() {
                 </div>
               </a>
 
-              <a
-                href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
-                className="flex items-center gap-3 group"
-              >
-                <div className="w-9 h-9 rounded-lg bg-[var(--secondary)] flex items-center justify-center shrink-0">
-                  <AtSign className="h-4.5 w-4.5 text-[var(--primary)]" />
-                </div>
-                <div>
-                  <p className="font-medium text-sm">Instagram</p>
-                  <p className="text-[var(--muted-foreground)] text-sm group-hover:text-[var(--primary)] transition-colors">@{INSTAGRAM_HANDLE}</p>
-                </div>
-              </a>
+              {INSTAGRAM_HANDLE && (
+                <a
+                  href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
+                  className="flex items-center gap-3 group"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-[var(--secondary)] flex items-center justify-center shrink-0">
+                    <AtSign className="h-4.5 w-4.5 text-[var(--primary)]" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-sm">Instagram</p>
+                    <p className="text-[var(--muted-foreground)] text-sm group-hover:text-[var(--primary)] transition-colors">@{INSTAGRAM_HANDLE}</p>
+                  </div>
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -315,10 +345,14 @@ export default function Landing() {
       {/* CTA final */}
       <section className="py-20 px-6">
         <div className="max-w-5xl mx-auto">
-          <div className="border border-[var(--primary)]/30 bg-gradient-to-b from-[var(--card)] to-[var(--background)] rounded-3xl p-10 text-center relative overflow-hidden">
+          <div className={cn(
+            cardSurfaceFlat,
+            'border-[var(--primary)]/30 bg-gradient-to-b from-[var(--card)] to-[var(--background)] rounded-3xl p-10 text-center relative overflow-hidden'
+          )}>
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <div className="w-64 h-64 rounded-full bg-[var(--primary)]/5 blur-3xl" />
             </div>
+            <Splatter variant="c" className="absolute -top-10 -right-8 w-44 h-44 rotate-[32deg] text-[var(--blood)]/45" />
             <div className="relative z-10">
               <Button asChild size="lg" className="text-base h-12 px-10">
                 <Link to="/agendar">
