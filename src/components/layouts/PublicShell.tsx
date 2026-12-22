@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { Logo } from '@/components/Logo'
 import { ArrowLeft } from "lucide-react"
 
 /**
@@ -44,13 +45,7 @@ export default function PublicShell({
             <ArrowLeft className="h-5 w-5" />
           </Link>
           <div className="flex items-center gap-2">
-            <img
-              src="/brand/app-icon.png"
-              alt=""
-              width="256"
-              height="256"
-              className="h-9 w-9 object-contain shrink-0"
-            />
+            <Logo className="h-9 w-9 shrink-0 text-[var(--primary)]" />
             <span className="font-display font-bold tracking-tight text-[var(--foreground)]">
               Italo Cortes
             </span>

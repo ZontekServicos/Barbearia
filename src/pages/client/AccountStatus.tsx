@@ -1,4 +1,5 @@
 import { Link, Navigate, useNavigate } from "react-router-dom"
+import { Logo } from '@/components/Logo'
 import { cn } from '@/lib/utils'
 import { cardSurfaceRaised } from '@/components/ui/card'
 import { useBarbershopWhatsapp } from "@/hooks/useBarbershopWhatsapp"
@@ -35,13 +36,7 @@ function StatusShell({
 
       <div className="w-full max-w-sm">
         <div className="flex items-center justify-center gap-2.5 mb-5">
-          <img
-            src="/brand/app-icon.png"
-            alt=""
-            width="256"
-            height="256"
-            className="h-10 w-10 object-contain shrink-0"
-          />
+          <Logo className="h-10 w-10 shrink-0 text-[var(--primary)]" />
           <span className="font-display font-bold text-lg tracking-tight">
             Italo Cortes
           </span>

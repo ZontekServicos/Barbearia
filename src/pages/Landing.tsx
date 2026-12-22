@@ -67,7 +67,7 @@ export default function Landing() {
       <header className="fixed top-0 left-0 right-0 z-20 bg-[var(--background)]/85 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <img src="/brand/app-icon.png" alt="" width="256" height="256" className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0" />
+            <Logo className="w-12 h-12 sm:w-14 sm:h-14 shrink-0 text-[var(--primary)]" />
             <div className="flex flex-col leading-none">
               <span className="font-display font-bold text-lg sm:text-xl tracking-tight">Italo Cortes</span>
               <span className="hidden sm:block text-[10px] tracking-[0.25em] text-[var(--muted-foreground)] uppercase mt-1">Barbearia</span>
@@ -95,36 +95,43 @@ export default function Landing() {
         <Splatter variant="a" className="absolute -top-8 -left-12 w-60 h-60 sm:w-80 sm:h-80 rotate-[18deg] text-[var(--blood)]/55" />
         <Splatter variant="b" className="absolute -bottom-12 -right-14 w-52 h-52 sm:w-72 sm:h-72 -rotate-[24deg] text-[var(--blood)]/45" />
 
-        <div className="max-w-4xl mx-auto text-center relative z-10">
+        {/*
+          SEM z-index aqui, de propósito.
+
+          `z-10` num elemento posicionado cria contexto de empilhamento, e o
+          `mix-blend-screen` da logo passaria a mesclar só dentro dele — a foto
+          do salão, que é `-z-10` lá na raiz, ficaria fora da conta e o fundo
+          preto da arte voltaria como um quadrado. Os respingos ficam atrás
+          porque vêm antes no DOM, que é o bastante entre posicionados sem
+          z-index.
+        */}
+        <div className="max-w-4xl mx-auto text-center relative">
 
           {/*
-            O nome é texto, não imagem.
+            A logo é a arte, e o <h1> existe mesmo assim.
 
-            Até aqui o herói carregava `/brand/logo-principal.jpg`: 259 KB com
-            "ERICKCORTTES BARBEARIA" cravado nos pixels. Além de anunciar a marca
-            errada, o nome do negócio ficava invisível para busca e leitor de tela
-            — o `alt` dizia uma coisa e a imagem mostrava outra.
+            O nome está dentro dos pixels, então sem o título em texto o nome do
+            negócio não existiria para busca nem para leitor de tela — foi
+            exatamente o defeito da logo anterior, que ainda por cima mostrava a
+            marca errada. `sr-only` resolve os dois: a página mostra a arte e
+            anuncia o nome.
 
-            O emblema continua sendo o arquivo (não tem texto, serve às duas
-            marcas); o nome virou um <h1> na display nova.
+            `mix-blend-screen` recorta o fundo: o canvas da logo é #010101, que
+            no modo screen vira transparente e deixa a foto do salão aparecer
+            por trás do respingo. Sem isso, um quadrado preto cobriria o herói.
           */}
+          <h1 className="sr-only">Italo Cortes Barbearia — agendamento online</h1>
+
           <img
-            src="/brand/app-icon.png"
-            alt=""
-            width="256"
-            height="256"
+            src="/brand/logo-italo-cortes.jpg"
+            alt="Italo Cortes Barbearia"
+            width="621"
+            height="660"
             fetchPriority="high"
-            className="w-24 h-24 sm:w-32 sm:h-32 object-contain mx-auto mb-5"
+            className="w-64 h-auto sm:w-80 mx-auto mb-2 mix-blend-screen"
           />
 
-          <h1 className="font-display uppercase leading-[0.88] tracking-tight text-[var(--primary)] text-5xl sm:text-7xl">
-            Italo Cortes
-          </h1>
-          <p className="mt-3 text-[10px] sm:text-xs tracking-[0.45em] uppercase text-[var(--primary)]/70">
-            Barbearia
-          </p>
-
-          <p className="font-sans text-[var(--foreground)] text-base md:text-lg max-w-md mx-auto mt-7 mb-7">
+          <p className="font-sans text-[var(--foreground)] text-base md:text-lg max-w-md mx-auto mt-4 mb-7">
             Agende seu horário pelo celular de forma rápida e sem complicação.
           </p>
           <Button asChild size="lg" className="w-full sm:w-auto text-base h-12 px-8">

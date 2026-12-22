@@ -1,14 +1,14 @@
 /**
- * Marca gráfica do app, em vetor.
+ * Marca gráfica do app, em vetor: coroa sobre tesoura cruzada.
  *
- * Antes era um monograma "EC" — as iniciais da marca anterior — desenhado em
- * Playfair Display. Ambas as coisas morreram com o rebranding: as iniciais
- * porque estão erradas, a serifada porque saiu do projeto.
+ * Os dois elementos vêm da logo (`public/brand/logo-italo-cortes.jpg`). Antes
+ * daqui passaram duas marcas erradas: um monograma "EC" em Playfair, da marca
+ * anterior, e depois bigode com navalhas — que era o emblema do ErickCorttes,
+ * não da Italo Cortes. A logo nova não tem bigode, nem navalha, nem asas.
  *
- * O desenho agora ecoa o emblema de `/brand/app-icon.png` (bigode e navalhas
- * cruzadas) para os dois conviverem na mesma tela. É propositalmente geométrico
- * e sem detalhe fino: o maior uso desta marca é no rodapé, a 16px, onde asas e
- * filigranas viram borrão.
+ * Propositalmente geométrico e sem filigrana: o maior uso desta marca é no
+ * rodapé e nos cabeçalhos, entre 16 e 40px, onde o detalhe da coroa real vira
+ * borrão. Para o herói existe a imagem; aqui existe o sinal reconhecível.
  *
  * Herda `currentColor`, então quem usa define a cor pelo `text-*`.
  */
@@ -22,24 +22,18 @@ export function Logo({ className = 'h-7 w-7' }: { className?: string }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="1.5" />
-
-      {/* Bigode: duas pontas espelhadas a partir do centro. */}
+      {/* Coroa: cinco pontas, aro sólido. */}
       <path
-        d="M20 14.6c-1.1-1.6-2.8-2.6-4.7-2.6-2.5 0-4.3 1.5-4.3 1.5s1.2 3.6 4.4 3.6c2 0 3.5-1 4.6-2.5z"
+        d="M8.2 10.6 12.6 15.4 16.4 7.8 20 13.2 23.6 7.8 27.4 15.4 31.8 10.6 30.2 20.4 9.8 20.4z"
         fill="currentColor"
       />
-      <path
-        d="M20 14.6c1.1-1.6 2.8-2.6 4.7-2.6 2.5 0 4.3 1.5 4.3 1.5s-1.2 3.6-4.4 3.6c-2 0-3.5-1-4.6-2.5z"
-        fill="currentColor"
-      />
+      <rect x="9.2" y="21.6" width="21.6" height="3.2" rx="1" fill="currentColor" />
 
-      {/* Navalhas cruzadas. */}
-      <path d="M13.2 29.4 24 19.2" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M26.8 29.4 16 19.2" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-
-      {/* Brilho no ponto de cruzamento. */}
-      <circle cx="20" cy="22.2" r="1.5" fill="currentColor" />
+      {/* Tesoura cruzada: lâminas em X e dois cabos. */}
+      <path d="M13.4 27.2 25.6 37.4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M26.6 27.2 14.4 37.4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="13.6" cy="36.2" r="2.1" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="26.4" cy="36.2" r="2.1" stroke="currentColor" strokeWidth="1.6" />
     </svg>
   )
 }

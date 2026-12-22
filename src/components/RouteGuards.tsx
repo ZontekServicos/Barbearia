@@ -1,4 +1,5 @@
 import { Navigate, useLocation } from "react-router-dom"
+import { Logo } from '@/components/Logo'
 import { useAuth } from "@/context/AuthContext"
 
 function SessionLoading() {
@@ -9,13 +10,7 @@ function SessionLoading() {
       aria-live="polite"
     >
       <div className="flex flex-col items-center gap-3">
-        <img
-          src="/brand/app-icon.png"
-          alt=""
-          width="256"
-          height="256"
-          className="h-12 w-12 object-contain animate-pulse"
-        />
+        <Logo className="h-12 w-12 animate-pulse text-[var(--primary)]" />
         <p className="text-sm text-[var(--muted-foreground)]">
           Carregando sua sessão…
         </p>
