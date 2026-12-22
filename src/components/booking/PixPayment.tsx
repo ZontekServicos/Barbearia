@@ -199,7 +199,7 @@ export default function PixPayment({
 
         É o TITULAR da chave Pix, não a marca. Os dois podem divergir — e durante
         os testes divergem de propósito —, então juntá-los numa linha só levaria o
-        cliente a achar que está pagando para "ErickCorttes" quando o nome que vai
+        cliente a achar que está pagando para "Italo Cortes" quando o nome que vai
         aparecer no aplicativo do banco dele é outro. Ver a divergência ANTES de
         pagar evita o pagamento abortado por desconfiança.
       */}

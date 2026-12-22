@@ -48,7 +48,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="p-6 border-b border-[var(--border)]">
           <div className="flex items-center gap-2">
             <img src="/brand/app-icon.png" alt="" width="256" height="256" className="h-10 w-10 object-contain shrink-0" />
-            <span className="font-display font-bold tracking-tight text-[var(--primary)] text-lg">ErickCorttes</span>
+            <span className="font-display font-bold tracking-tight text-[var(--primary)] text-lg">Italo Cortes</span>
           </div>
           <p className="text-xs text-[var(--muted-foreground)] mt-1 ml-12">Painel do Barbeiro</p>
         </div>
@@ -100,7 +100,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="p-5 border-b border-[var(--border)] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <img src="/brand/app-icon.png" alt="" width="256" height="256" className="h-10 w-10 object-contain shrink-0" />
-            <span className="font-display font-bold tracking-tight text-[var(--primary)]">ErickCorttes</span>
+            <span className="font-display font-bold tracking-tight text-[var(--primary)]">Italo Cortes</span>
           </div>
           <button aria-label="Fechar menu" onClick={() => setMobileOpen(false)} className="w-11 h-11 inline-flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
             <X className="h-5 w-5" />

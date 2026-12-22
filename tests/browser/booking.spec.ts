@@ -1300,7 +1300,7 @@ test('acompanhamento CONFIRMED: pagamento confirmado e WhatsApp da barbearia', a
   const whatsappUrl =
     'https://wa.me/5571999990000?text=' +
     encodeURIComponent(
-      'Meu agendamento na ErickCorttes foi confirmado\n\nServico: Corte\nReferencia: EC-7F3K2Q\n\nObrigado!',
+      'Meu agendamento na Italo Cortes foi confirmado\n\nServico: Corte\nReferencia: EC-7F3K2Q\n\nObrigado!',
     )
   await openStatus(page, {
     appointment: statusAppointment('CONFIRMED'),
@@ -1484,7 +1484,7 @@ for (const [status, heading] of [
 
 /** BR Code plausivel, com CRC que o backend teria calculado. */
 const BRCODE =
-  '00020101021126580014br.gov.bcb.pix01365f79a1c2-3b4d-4e5f-8a9b-0c1d2e3f8c21520400005303986540540.005802BR5922ERICKCORTTES BARBEARIA6008SALVADOR62120508EC7F3K2Q6304D4D7'
+  '00020101021126580014br.gov.bcb.pix01365f79a1c2-3b4d-4e5f-8a9b-0c1d2e3f8c21520400005303986540540.005802BR5922ITALO CORTES BARBEARIA6008SALVADOR62120508EC7F3K2Q63046A9F'
 const PIX_KEY = '5f79a1c2-3b4d-4e5f-8a9b-0c1d2e3f8c21'
 const QR_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" shape-rendering="crispEdges"><rect width="25" height="25" fill="#fff"/><rect x="2" y="2" width="7" height="7" fill="#000"/></svg>'
@@ -1495,7 +1495,7 @@ const staticPix = {
   qrCodeSvg: QR_SVG,
   key: PIX_KEY,
   keyMasked: '5f79…8c21',
-  receiverName: 'ErickCorttes Barbearia',
+  receiverName: 'Italo Cortes Barbearia',
   requiresManualConfirmation: true,
 }
 
@@ -1605,7 +1605,7 @@ test('Pix estatico: aprovado, com QR, chave e Copia e Cola, sem dizer confirmado
   // O QR e grafico de verdade, nao a chave em texto.
   expect(await page.locator('[role="img"] svg').count()).toBe(1)
   await expect(page.getByText('5f79…8c21')).toBeVisible()
-  await expect(page.getByText('ErickCorttes Barbearia', { exact: true })).toBeVisible()
+  await expect(page.getByText('Italo Cortes Barbearia', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Copiar chave Pix' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Copiar código Pix' })).toBeVisible()
   await expect(page.getByText('Pix Copia e Cola')).toBeVisible()
@@ -2194,7 +2194,7 @@ test('agenda admin: cinco estados distintos, aviso de Pix so onde ha Pix manual'
 // ---------------------------------------------------------------------------
 
 const NOTIFY_MESSAGE = [
-  '🔔 Nova solicitação de agendamento — ErickCorttes',
+  '🔔 Nova solicitação de agendamento — Italo Cortes',
   '',
   'Cliente: Cliente QA',
   'Serviço: Corte',
@@ -2538,7 +2538,7 @@ test('conta bloqueada: sem numero o contato nao e oferecido', async ({ page }) =
 // ---------------------------------------------------------------------------
 
 const PAID_MESSAGE = [
-  'Olá! Realizei o pagamento via Pix do meu agendamento na ErickCorttes.',
+  'Olá! Realizei o pagamento via Pix do meu agendamento na Italo Cortes.',
   '',
   'Cliente: Cliente QA',
   'Serviço: Corte',
@@ -3197,7 +3197,7 @@ test('pix: recebedor aparece em linha propria, distinto da marca', async ({ page
   const recebedor = await secao.getByText('Recebedor', { exact: true })
     .locator('..').innerText()
   expect(recebedor).toContain('Guilherme Santana')
-  expect(recebedor).not.toContain('ErickCorttes')
+  expect(recebedor).not.toContain('Italo Cortes')
 })
 
 test('pix: a tela nao afirma validacao bancaria do titular', async ({ page }) => {

@@ -18,42 +18,42 @@
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Playfair Display', Georgia, serif;
 
-  --color-success: #2E7D32;
-  --color-warning: #F9A825;
-  --color-danger: #C62828;
+  --color-success: #2ED389;
+  --color-warning: #FF8C42;
+  --color-danger: #E8392F;
 }
 
 @layer base {
   :root {
     color-scheme: dark;
 
-    /* ERICKCORTTES BARBEARIA — official brand palette */
-    --background: #0D0D0D; /* Preto profundo */
-    --foreground: #F5EBD2; /* Creme */
+    /* ITALO CORTES — Street/Luxury: ouro metálico e respingo sobre preto denso. */
+    --background: #0A0908; /* Rich black, levemente quente */
+    --foreground: #F4F1EA; /* Branco de papel, sem o amarelo do creme antigo */
 
-    --card: #1A1A18; /* Carvão */
-    --card-foreground: #F5EBD2;
+    --card: #16150F; /* Carvão */
+    --card-foreground: #F4F1EA;
 
-    /* Opaque counterpart to the landing's translucent bronze glass, for screens
-       with no photo behind them (booking flow). */
-    --surface-bronze: #1F1A11;
+    /* Par opaco do vidro bronze da landing, para telas sem foto atrás
+       (fluxo de agendamento). */
+    --surface-bronze: #1C1810;
 
-    --primary: #C9A962; /* Dourado principal */
-    --primary-light: #E1C77B; /* Dourado claro */
-    --primary-dark: #8E7A46; /* Bronze */
-    --primary-foreground: #0D0D0D;
+    --primary: #E3B23C; /* Ouro metálico */
+    --primary-light: #F7D070; /* Brilho — hover */
+    --primary-dark: #9E7520; /* Bronze — active */
+    --primary-foreground: #0A0908;
 
-    --secondary: #201F1A;
-    --secondary-foreground: #F5EBD2;
+    --secondary: #1E1C14;
+    --secondary-foreground: #F4F1EA;
 
-    --muted: #201F1A;
-    --muted-foreground: #8D8B8D; /* Cinza neutro */
+    --muted: #1E1C14;
+    --muted-foreground: #918B7E; /* Cinza quente */
 
-    --accent: #C9A962;
-    --accent-foreground: #0D0D0D;
+    --accent: #E3B23C;
+    --accent-foreground: #0A0908;
 
-    --border: #3A331F; /* Bronze-tinted, visibly warmer than flat gray */
-    --ring: #C9A962;
+    --border: #44391F; /* Bronze fosco, visivelmente mais quente que cinza */
+    --ring: #E3B23C;
     --input-border: color-mix(in srgb, var(--primary) 60%, var(--background));
 
     --radius: 0.5rem;
@@ -64,9 +64,9 @@
      * mudar um exige mudar o outro.
      */
     --success: var(--color-success);
-    --success-foreground: #FFFFFF;
+    --success-foreground: #04150C;
     --warning: var(--color-warning);
-    --warning-foreground: #0D0D0D;
+    --warning-foreground: #1A0C02;
     --danger: var(--color-danger);
     --danger-foreground: #FFFFFF;
 
@@ -108,7 +108,7 @@
 
   body {
     background-color: var(--background);
-    background-image: radial-gradient(circle at 1px 1px, rgba(201, 169, 98, 0.05) 1px, transparent 0);
+    background-image: radial-gradient(circle at 1px 1px, rgba(227, 178, 60, 0.05) 1px, transparent 0);
     background-size: 24px 24px;
     color: var(--foreground);
     font-family: var(--font-sans);

@@ -24,7 +24,7 @@ if (database) {
 }
 
 const PIX_KEY = "5f79a1c2-3b4d-4e5f-8a9b-0c1d2e3f8c21"
-const RECEIVER = "ErickCorttes Barbearia"
+const RECEIVER = "Italo Cortes Barbearia"
 
 Object.assign(process.env, {
   DATABASE_URL: database ?? "postgresql://unused@127.0.0.1:1/erickcorttes_test",
@@ -82,7 +82,7 @@ async function makeService(priceCents = 4000) {
 }
 async function makeAdmin() {
   const admin = await prisma.user.create({
-    data: { phone: phone(), fullName: "Erick Corttes", role: "ADMIN", status: "ACTIVE" },
+    data: { phone: phone(), fullName: "Italo Cortes", role: "ADMIN", status: "ACTIVE" },
   })
   return { id: admin.id, access: (await tokens.issueSession(admin.id)).accessToken }
 }

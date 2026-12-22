@@ -17,6 +17,18 @@ export interface SessionTokens {
   accessTokenExpiresAt: Date
   refreshTokenExpiresAt: Date
 }
+/*
+ * NÃO renomear junto com a marca.
+ *
+ * `issuer` e `audience` entram assinados em cada access token e são conferidos
+ * na verificação. Trocar o valor invalida, no instante da publicação, todo
+ * token já emitido: quem estava usando o app leva 401 e é deslogado sem motivo
+ * aparente. São identificadores de protocolo, não texto de interface — a marca
+ * virou "Italo Cortes" e estes ficam como estão de propósito.
+ *
+ * Se um dia precisarem mudar, o caminho é aceitar os dois valores por uma
+ * janela maior que o TTL do access token, e só então remover o antigo.
+ */
 const issuer = "erickcorttes-api"
 const audience = "erickcorttes-web"
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

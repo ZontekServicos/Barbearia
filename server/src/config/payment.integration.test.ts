@@ -108,7 +108,7 @@ async function makeService(durationMinutes = 30, priceCents = 3500) {
 
 async function makeAdmin() {
   const admin = await prisma.user.create({
-    data: { phone: phone(), fullName: "Erick Corttes", role: "ADMIN", status: "ACTIVE" },
+    data: { phone: phone(), fullName: "Italo Cortes", role: "ADMIN", status: "ACTIVE" },
   })
   const session = await tokens.issueSession(admin.id)
   return { admin, access: session.accessToken }

@@ -26,7 +26,7 @@ function decode(payload: string): Map<string, string> {
 
 const base = {
   pixKey: "5f79a1c2-3b4d-4e5f-8a9b-0c1d2e3f8c21",
-  receiverName: "ErickCorttes Barbearia",
+  receiverName: "Italo Cortes Barbearia",
   receiverCity: "Salvador",
   amountCents: 4000,
   reference: "EC-7F3K2Q",
@@ -65,7 +65,7 @@ describe("montagem do BR Code", () => {
     assert.equal(fields.get("53"), "986", "moeda BRL")
     assert.equal(fields.get("54"), "40.00", "valor com ponto decimal")
     assert.equal(fields.get("58"), "BR")
-    assert.equal(fields.get("59"), "ERICKCORTTES BARBEARIA")
+    assert.equal(fields.get("59"), "ITALO CORTES BARBEARIA")
     assert.equal(fields.get("60"), "SALVADOR")
     assert.match(fields.get("63")!, /^[0-9A-F]{4}$/)
   })

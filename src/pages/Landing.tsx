@@ -21,6 +21,18 @@ const WEEKDAY_NAMES = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sext
 /** Semana começando na segunda, como o cliente espera ler. */
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0]
 
+/**
+ * ATENÇÃO: ainda é o perfil da marca antiga.
+ *
+ * A troca para Italo Cortes não veio acompanhada do novo @, e inventar um
+ * mandaria o cliente para uma conta que pode nem existir. Ficou aqui, em um
+ * lugar só, para a correção ser uma linha — e para não passar despercebido:
+ * hoje a página pública anuncia "Italo Cortes" e linka um perfil "erickcorttes".
+ *
+ * Trocando o valor abaixo, o link e o texto exibido mudam juntos.
+ */
+const INSTAGRAM_HANDLE = 'erickcorttes'
+
 export default function Landing() {
   const whatsapp = useBarbershopWhatsapp()
   const [services, setServices] = useState<Service[] | null>(null)
@@ -53,7 +65,7 @@ export default function Landing() {
           <div className="flex items-center gap-2.5">
             <img src="/brand/app-icon.png" alt="" width="256" height="256" className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0" />
             <div className="flex flex-col leading-none">
-              <span className="font-display font-bold text-lg sm:text-xl tracking-tight">ErickCorttes</span>
+              <span className="font-display font-bold text-lg sm:text-xl tracking-tight">Italo Cortes</span>
               <span className="hidden sm:block text-[10px] tracking-[0.25em] text-[var(--muted-foreground)] uppercase mt-1">Barbearia</span>
             </div>
           </div>
@@ -84,7 +96,7 @@ export default function Landing() {
               with the circular crop as a fallback if blend modes are unavailable. */}
           <img
             src="/brand/logo-principal.jpg"
-            alt="ErickCorttes Barbearia"
+            alt="Italo Cortes Barbearia"
             width="1024"
             height="1536"
             fetchPriority="high"
@@ -279,7 +291,7 @@ export default function Landing() {
               </a>
 
               <a
-                href="https://instagram.com/erickcorttes"
+                href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
                 className="flex items-center gap-3 group"
               >
                 <div className="w-9 h-9 rounded-lg bg-[var(--secondary)] flex items-center justify-center shrink-0">
@@ -287,7 +299,7 @@ export default function Landing() {
                 </div>
                 <div>
                   <p className="font-medium text-sm">Instagram</p>
-                  <p className="text-[var(--muted-foreground)] text-sm group-hover:text-[var(--primary)] transition-colors">@erickcorttes</p>
+                  <p className="text-[var(--muted-foreground)] text-sm group-hover:text-[var(--primary)] transition-colors">@{INSTAGRAM_HANDLE}</p>
                 </div>
               </a>
             </div>
@@ -324,7 +336,7 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto flex flex-col items-center gap-4 text-sm text-[var(--muted-foreground)]">
           <div className="flex items-center gap-2">
             <Logo className="h-4 w-4 text-[var(--primary)]" />
-            <span className="font-display font-semibold text-[var(--foreground)]">ErickCorttes</span>
+            <span className="font-display font-semibold text-[var(--foreground)]">Italo Cortes</span>
           </div>
           <p className="text-xs tracking-widest uppercase text-[var(--primary)]/80">Mais que um corte, um estilo de vida</p>
           {/* Políticas no rodapé: é onde o visitante procura, e precisam estar
@@ -345,7 +357,7 @@ export default function Landing() {
           </nav>
 
           <div className="w-full flex flex-col md:flex-row items-center justify-between gap-3">
-            <p>© 2026 ErickCorttes. Todos os direitos reservados.</p>
+            <p>© 2026 Italo Cortes. Todos os direitos reservados.</p>
             <Link to="/admin" className="min-h-11 inline-flex items-center hover:text-[var(--foreground)] transition-colors">Área administrativa</Link>
           </div>
         </div>

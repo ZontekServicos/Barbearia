@@ -24,7 +24,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       <header className="sticky top-0 z-20 bg-[var(--background)]/90 backdrop-blur px-4 py-3 flex items-center justify-center">
         <div className="flex items-center gap-2">
           <img src="/brand/app-icon.png" alt="" width="256" height="256" className="h-10 w-10 object-contain shrink-0" />
-          <span className="font-display font-bold tracking-tight text-[var(--foreground)]">ErickCorttes</span>
+          <span className="font-display font-bold tracking-tight text-[var(--foreground)]">Italo Cortes</span>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--primary)]/40 to-transparent" />
       </header>

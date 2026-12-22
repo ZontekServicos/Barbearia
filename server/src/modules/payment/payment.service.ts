@@ -153,7 +153,7 @@ export function paymentRequestFor(appointment: {
     currency: "BRL",
     // Sem nome, telefone ou qualquer dado pessoal: isto atravessa sistema de
     // terceiro e aparece em extrato.
-    description: `ErickCorttes — ${appointment.serviceName}`,
+    description: `Italo Cortes — ${appointment.serviceName}`,
     expiresAt,
   }
 }

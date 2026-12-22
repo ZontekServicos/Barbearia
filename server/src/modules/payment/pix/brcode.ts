@@ -51,7 +51,7 @@ export function crc16(payload: string): string {
  * Normaliza texto para os campos do BR Code.
  *
  * Acento e cedilha fora: o padrão trabalha com o conjunto latino básico e
- * alguns aplicativos truncam ou corrompem o resto. "ErickCorttes Barbearia"
+ * alguns aplicativos truncam ou corrompem o resto. "Italo Cortes Barbearia"
  * passa intacto; "São Paulo" vira "Sao Paulo".
  */
 function asciiUpper(value: string, maxLength: number): string {

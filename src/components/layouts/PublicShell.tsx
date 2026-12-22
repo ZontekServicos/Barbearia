@@ -52,7 +52,7 @@ export default function PublicShell({
               className="h-9 w-9 object-contain shrink-0"
             />
             <span className="font-display font-bold tracking-tight text-[var(--foreground)]">
-              ErickCorttes
+              Italo Cortes
             </span>
           </div>
           {/* Placeholder do mesmo tamanho do link: sem ele o logo sai do centro. */}

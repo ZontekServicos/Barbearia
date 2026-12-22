@@ -39,7 +39,7 @@ export interface WhatsappConfirmation {
 export function buildConfirmationMessage(data: WhatsappConfirmation): string {
   const [year, month, day] = data.date.split("-")
   const lines = [
-    "Olá! Meu agendamento na ErickCorttes foi confirmado ✅",
+    "Olá! Meu agendamento na Italo Cortes foi confirmado ✅",
     "",
     ...(data.firstName ? [`Nome: ${data.firstName}`] : []),
     `Serviço: ${data.serviceName}`,
@@ -84,7 +84,7 @@ export function buildWhatsappLink(data: WhatsappConfirmation): string | null {
 export function buildPaymentHelpMessage(data: WhatsappConfirmation): string {
   const [year, month, day] = data.date.split("-")
   const lines = [
-    "Olá! Meu agendamento na ErickCorttes foi aprovado.",
+    "Olá! Meu agendamento na Italo Cortes foi aprovado.",
     "",
     ...(data.firstName ? [`Nome: ${data.firstName}`] : []),
     `Serviço: ${data.serviceName}`,
@@ -125,7 +125,7 @@ export function buildNewRequestMessage(
 ): string {
   const [year, month, day] = data.date.split("-")
   const lines = [
-    "🔔 Nova solicitação de agendamento — ErickCorttes",
+    "🔔 Nova solicitação de agendamento — Italo Cortes",
     "",
     ...(data.customerName ? [`Cliente: ${data.customerName}`] : []),
     `Serviço: ${data.serviceName}`,
@@ -170,7 +170,7 @@ export function buildPixPaidMessage(
 ): string {
   const [year, month, day] = data.date.split("-")
   const lines = [
-    "Olá! Realizei o pagamento via Pix do meu agendamento na ErickCorttes.",
+    "Olá! Realizei o pagamento via Pix do meu agendamento na Italo Cortes.",
     "",
     ...(data.customerName ? [`Cliente: ${data.customerName}`] : []),
     `Serviço: ${data.serviceName}`,

@@ -142,7 +142,7 @@ describe("aviso de nova solicitação à barbearia", () => {
 
   it("traz cliente, serviço, data, horário completo, status e referência", () => {
     const message = buildNewRequestMessage(request)
-    assert.ok(message.startsWith("🔔 Nova solicitação de agendamento — ErickCorttes"))
+    assert.ok(message.startsWith("🔔 Nova solicitação de agendamento — Italo Cortes"))
     assert.ok(message.includes("Cliente: Guilherme Santana"))
     assert.ok(message.includes("Serviço: Corte + Barba"))
     assert.ok(message.includes("Data: 29/09/2026"), "data em DD/MM/AAAA")
@@ -212,7 +212,7 @@ describe('mensagem "já fiz o Pix"', () => {
   it("informa o pagamento e PEDE a conferência", () => {
     const message = buildPixPaidMessage(paid)
     assert.ok(
-      message.startsWith("Olá! Realizei o pagamento via Pix do meu agendamento na ErickCorttes."),
+      message.startsWith("Olá! Realizei o pagamento via Pix do meu agendamento na Italo Cortes."),
     )
     assert.ok(message.includes("Cliente: Guilherme Santana"))
     assert.ok(message.includes("Serviço: Corte + Barba"))

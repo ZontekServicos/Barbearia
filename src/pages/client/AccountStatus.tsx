@@ -41,7 +41,7 @@ function StatusShell({
             className="h-10 w-10 object-contain shrink-0"
           />
           <span className="font-display font-bold text-lg tracking-tight">
-            ErickCorttes
+            Italo Cortes
           </span>
         </div>
 
