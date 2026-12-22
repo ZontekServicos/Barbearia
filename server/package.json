@@ -2,7 +2,7 @@
   "name": "@erickcorttes/server",
   "version": "1.0.0",
   "private": true,
-  "description": "Backend da ErickCorttes Barbearia — autenticação por telefone, usuários e administração.",
+  "description": "Backend da Italo Cortes Barbearia — autenticação por telefone, usuários e administração.",
   "type": "module",
   "license": "UNLICENSED",
   "packageManager": "pnpm@10.20.0",
@@ -20,6 +20,7 @@
     "db:studio": "prisma studio",
     "bootstrap:admin": "tsx src/scripts/bootstrap-admin.ts",
     "schedule:ensure-week": "tsx src/scripts/ensure-week.ts",
+    "catalog:sync": "tsx src/scripts/sync-catalog.ts",
     "test:integration": "tsx scripts/test-integration.ts"
   },
   "pnpm": {

@@ -10,6 +10,7 @@ const { normalizePhone } = await import('../src/utils/phone.js')
 const { hashPassword } = await import('../src/modules/auth/password.service.js')
 const { generateTemporaryPassword } = await import('../src/utils/crypto.js')
 const { replaceWeekdayOpenings } = await import('../src/modules/booking/opening.service.js')
+const { applyCatalogSync } = await import('../src/modules/service/catalog.js')
 
 /**
  * Seed de desenvolvimento: popula alguns clientes para que a tela de
@@ -23,28 +24,6 @@ const DEMO_USERS = [
   { fullName: 'Diego Rocha', phone: '(71) 99999-7777', status: 'BLOCKED' as const },
 ]
 
-/**
- * Catálogo da Italo Cortes. Preço em centavos — dinheiro nunca em ponto
- * flutuante.
- *
- * DURAÇÃO ESTIMADA em quatro serviços: Luzes e Reflexo, Nevou, Sobrancelha e
- * Pé do Cabelo vieram com preço e sem tempo. Os valores abaixo são uma
- * estimativa de cadeira, não um dado informado, e governam quanto da agenda
- * cada um ocupa — confira em Serviços antes de abrir ao público, porque um
- * tempo curto demais faz a agenda vender horário que não existe.
- */
-const DEMO_SERVICES = [
-  { name: 'Corte', description: 'Corte masculino clássico e moderno', priceCents: 2500, durationMinutes: 25, active: true },
-  { name: 'Corte Completo', description: 'Corte com acabamento completo', priceCents: 3500, durationMinutes: 25, active: true },
-  { name: 'Corte Completo com Barba e Pigmentação', description: 'Corte, barba e pigmentação', priceCents: 4000, durationMinutes: 30, active: true },
-  // Duração estimada: processo químico, mais longo que um corte.
-  { name: 'Luzes e Reflexo', description: 'Mechas e reflexo', priceCents: 8000, durationMinutes: 90, active: true },
-  // Duração estimada: descoloração global.
-  { name: 'Nevou', description: 'Descoloração global', priceCents: 12000, durationMinutes: 120, active: true },
-  // Duração estimada: acabamento rápido.
-  { name: 'Sobrancelha', description: 'Design e acabamento', priceCents: 1000, durationMinutes: 10, active: true },
-  { name: 'Pé do Cabelo', description: 'Acabamento da nuca e laterais', priceCents: 1000, durationMinutes: 10, active: true },
-]
 
 /**
  * Expediente inicial de desenvolvimento, em `schedule_openings`.
@@ -96,31 +75,22 @@ async function main() {
   }
 
   /*
-   * Serviços: reconcilia o catálogo com DEMO_SERVICES.
+   * Serviços: aplica o catálogo oficial, que mora em
+   * `src/modules/service/catalog.ts`.
    *
-   * Antes isto só criava o que faltava, e nunca tocava no que já existia. Com a
-   * troca de catálogo da Italo Cortes isso deixaria "Corte" com o preço antigo
-   * e manteria "Barba", "Corte + Barba" e "Hidratação Capilar" à venda — um
-   * banco de desenvolvimento que não corresponde mais à tabela de preços.
+   * A lista saiu daqui de propósito. Enquanto vivia no seed, a tabela de preços
+   * só existia num arquivo bloqueado em produção — o cliente final nunca via os
+   * valores novos, e a única saída era redigitar sete serviços na tela de
+   * administração, com centavos e minutos à mão. Agora o mesmo catálogo
+   * alimenta este seed e o script `catalog:sync`, que pode rodar em produção.
    *
-   * Reconciliar aqui é seguro porque o seed é bloqueado em produção (confira o
-   * `isProduction` acima). EM PRODUÇÃO O CATÁLOGO SE MUDA PELA TELA de
-   * Serviços; este arquivo nunca chega lá.
-   *
-   * Serviço fora da lista é DESATIVADO, nunca apagado: agendamentos passados
-   * apontam para ele, e remover a linha levaria junto o histórico.
+   * Reconcilia: atualiza o que existe, cria o que falta e DESATIVA — nunca
+   * apaga — o que está ativo fora da lista, porque agendamentos passados
+   * apontam para o serviço.
    */
-  for (const service of DEMO_SERVICES) {
-    const existing = await prisma.service.findFirst({ where: { name: service.name } })
-    if (existing) await prisma.service.update({ where: { id: existing.id }, data: service })
-    else await prisma.service.create({ data: service })
-  }
-  const retired = await prisma.service.updateMany({
-    where: { name: { notIn: DEMO_SERVICES.map(service => service.name) }, active: true },
-    data: { active: false },
-  })
-  if (retired.count > 0) {
-    console.log(`Serviços fora do catálogo atual desativados: ${retired.count}.`)
+  const catalog = await applyCatalogSync()
+  if (catalog.retire.length > 0) {
+    console.log(`Serviços fora do catálogo atual desativados: ${catalog.retire.length}.`)
   }
 
   if ((await prisma.scheduleOpening.count()) === 0) {
